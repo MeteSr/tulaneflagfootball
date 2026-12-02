@@ -9,9 +9,16 @@
 <meta name="apple-mobile-web-app-title" content="Tulane FF">
 <meta name="theme-color" content="#006747">
 <title>Tulane Flag Football</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
 <style>
+@font-face{font-family:'Barlow Condensed';font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:800;font-display:swap;src:url(fonts/barlow-condensed-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:700;font-display:swap;src:url(fonts/inter-latin-700-normal.woff2) format('woff2')}
 /* VOICE: a coach's sideline playbook — punchy, clear, kid-team proud
    IDEA: a laminated play card flipped one at a time on the sideline
    PICTURE: the play diagram itself, large, with routes that run on their own
@@ -76,6 +83,8 @@ button:disabled{opacity:.35;cursor:default}
 .legend{list-style:none;padding:0;margin:0;font-size:14px;display:grid;gap:4px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 32px}
+.off{display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:2px 10px;border-radius:999px;background:rgba(255,255,255,.16);font-weight:600;white-space:nowrap}
+.off[hidden]{display:none}
 .sl-open{background:#fff;color:var(--green);border:2px solid var(--green)}
 #sl{position:fixed;inset:0;z-index:50;background:#0b1f17;color:#fff;display:grid;height:100vh;height:100dvh;
  grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-columns:minmax(0,1fr);
@@ -111,7 +120,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 32px}
  <div class="bar">
   <div class="brand">
    <div class="mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="34" height="34"><ellipse cx="20" cy="20" rx="17" ry="10.5" transform="rotate(-35 20 20)" fill="#006747"/><path d="M13 27 27 13" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M17 20l3 3M20 17l3 3M14 23l3 3M23 14l3 3" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="25" y="26" width="9" height="6" rx="1.5" fill="#418FDE"/></svg></div>
-   <div><h1>Tulane Flag Football</h1><p class="sub">8U · Port Orange Parks &amp; Rec · Practice Tue &amp; Thu, 5:30 PM</p></div>
+   <div><h1>Tulane Flag Football</h1><p class="sub">8U · Port Orange Parks &amp; Rec · Practice Tue &amp; Thu, 5:30 PM<span class="off" id="off" hidden></span></p></div>
   </div>
   <nav aria-label="Pages">
    <a href="#offense" data-p="offense">Offense</a>
@@ -737,6 +746,14 @@ stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].
 stage.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))slShow(S.i+(dx<0?1:-1));else if(Math.abs(dx)<10&&Math.abs(dy)<10&&S.off){const v=stage.querySelector('svg');v&&runSvg(v)}});
 document.addEventListener('visibilitychange',async()=>{if(!sl.hidden&&document.visibilityState==='visible'&&navigator.wakeLock){try{lock=await navigator.wakeLock.request('screen')}catch(e){}}});
+const offEl=document.getElementById('off');
+function offMsg(t){offEl.textContent=t;offEl.hidden=!t}
+function netState(){if(!navigator.onLine&&navigator.serviceWorker&&navigator.serviceWorker.controller)offMsg('Offline · using saved copy')}
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude(usercontent)?\.(ai|com)$/.test(location.hostname)){
+ try{navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{offMsg(navigator.onLine?'\u2713 Saved for offline':'Offline · using saved copy')}).catch(()=>{})}catch(e){}
+ addEventListener('offline',netState);addEventListener('online',()=>offMsg('\u2713 Saved for offline'));
+ navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='updated')offMsg('\u2713 Updated · saved for offline')});
+}
 show();
 }
 </script>
