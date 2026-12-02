@@ -683,9 +683,9 @@ function runSvg(svg){
    const e=k<.5?2*k*k:1-(-2*k+2)**2/2;const pt=r.p.getPointAtLength(r.L*e);
    r.d.setAttribute('cx',pt.x);r.d.setAttribute('cy',pt.y);
    if(r.dashed)r.p.style.opacity=e;else r.p.style.strokeDashoffset=r.L*(1-e);
-   if(k>=1&&!r.done){r.done=1;r.p.setAttribute('marker-end',r.p.dataset.route);r.p.style.strokeDasharray='';r.p.style.strokeDashoffset='';r.p.style.opacity=''}}
+   if(k>=1&&!r.done){r.done=1;r.d.remove();r.p.setAttribute('marker-end',r.p.dataset.route);r.p.style.strokeDasharray='';r.p.style.strokeDashoffset='';r.p.style.opacity=''}}
   if(live)st.id=requestAnimationFrame(f)}
- if(reduce){routes.forEach(r=>{r.p.setAttribute('marker-end',r.p.dataset.route);r.p.style.cssText='';const e=r.p.getPointAtLength(r.L);r.d.setAttribute('cx',e.x);r.d.setAttribute('cy',e.y)});return}
+ if(reduce){routes.forEach(r=>{r.p.setAttribute('marker-end',r.p.dataset.route);r.p.style.cssText='';r.d.remove()});return}
  st.id=requestAnimationFrame(f);
 }
 function cur(sec){const t=sec.querySelector('.track');const i=Math.round(t.scrollLeft/(t.clientWidth+20));return t.children[i]}
