@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tulane Flag Football</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a coach's sideline playbook — punchy, clear, kid-team proud
+   IDEA: a laminated play card flipped one at a time on the sideline
+   PICTURE: the play diagram itself, large, with routes that run on their own
+   COLOUR and TYPE: field green ground, sky-blue accent, white cards; Barlow Condensed + Inter
+   LAYOUT: team bar + three tabs, one big card slider per page, schedule as hanging times */
+:root{color-scheme:light dark;--bg:light-dark(#f3f6f2,#07140e);--ink:light-dark(#10201a,#e9f1ec);--muted:light-dark(#4d5d55,#a6b8ae);
+--green:#006747;--green2:#0b4f37;--sky:#418FDE;--card:#ffffff;--line:light-dark(#d5ded8,#22392e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--green);color:#fff;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),rgba(255,255,255,.08) calc(10% - 2px) 10%);pointer-events:none}
+.bar{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:22px max(5vw,16px) 0;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px}
+.brand{display:flex;align-items:center;gap:14px}
+.mark{width:52px;height:52px;border-radius:12px;background:#fff;display:grid;place-items:center;flex:none}
+h1{font:800 clamp(32px,5vw,48px)/1.05 'Barlow Condensed',sans-serif;margin:0;text-wrap:balance}
+.sub{font-size:14px;opacity:.85;margin:2px 0 0}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;font:700 19px/1 'Barlow Condensed',sans-serif;padding:14px 18px 13px;border-radius:12px 12px 0 0;min-height:44px;display:flex;align-items:center;letter-spacing:.02em}
+nav a:hover{background:rgba(255,255,255,.12)}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+nav a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(5vw,16px) 56px}
+section[hidden]{display:none}
+.head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+h2{font:800 clamp(28px,4vw,40px)/1.05 'Barlow Condensed',sans-serif;margin:0}
+.lede{color:var(--muted);margin:4px 0 0;max-width:60ch}
+.ctrl{display:flex;align-items:center;gap:8px}
+button{font:700 16px Inter,sans-serif;border:0;border-radius:999px;min-height:44px;min-width:44px;padding:0 16px;cursor:pointer;background:var(--green);color:#fff}
+button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+button:disabled{opacity:.35;cursor:default}
+.count{font:700 18px 'Barlow Condensed',sans-serif;color:var(--muted);min-width:5.5em;text-align:center;white-space:nowrap}
+.track{display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:20px;padding-bottom:10px;scrollbar-width:thin}
+.slide{flex:0 0 100%;scroll-snap-align:center;background:var(--card);color:#14171a;border-radius:18px;border:1px solid var(--line);box-shadow:0 10px 30px -18px rgba(0,40,25,.45);padding:clamp(14px,2.4vw,26px);display:flex;flex-direction:column;gap:14px}
+.st{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.num{width:52px;height:52px;border-radius:12px;background:var(--green);color:#fff;display:grid;place-items:center;font:800 32px 'Barlow Condensed',sans-serif;flex:none}
+.st h3{font:800 clamp(26px,3.6vw,40px)/1 'Barlow Condensed',sans-serif;margin:0;text-transform:uppercase;flex:1 1 8em}
+.st button{background:var(--sky)}
+.dia{border:2px solid #14171a;border-radius:10px;overflow:hidden;background:#fbfcfa}
+.dia svg{display:block;width:100%;height:auto;max-height:max(300px,calc(100vh - 300px))}
+.notes{margin:0;padding-left:1.2em;color:#33403a;columns:2 300px;column-gap:32px}
+.notes li{break-inside:avoid;margin-bottom:4px}
+.dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
+.dots button{min-width:36px;min-height:36px;padding:0;background:transparent;color:var(--muted);border:2px solid var(--line);font:700 15px 'Barlow Condensed',sans-serif}
+.dots button[aria-current=true]{background:var(--green);border-color:var(--green);color:#fff}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted);margin-top:10px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.sched{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:28px;align-items:start}
+.list{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.blk{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:4px 18px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.blk time{font:800 22px/1.1 'Barlow Condensed',sans-serif;white-space:nowrap}
+.blk b{font:800 24px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.blk .len{font:700 18px 'Barlow Condensed',sans-serif;color:var(--muted);white-space:nowrap;text-align:right}
+.blk ul{grid-column:2/4;list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}
+.blk li{display:grid;grid-template-columns:6.2em minmax(0,1fr) auto;gap:10px;font-size:15px;color:var(--muted)}
+.blk li span:last-child{text-align:right;white-space:nowrap}
+.water b{color:var(--sky)}
+.side{background:var(--card);color:#14171a;border:1px solid var(--line);border-radius:18px;padding:22px}
+.side h3{font:800 26px/1.05 'Barlow Condensed',sans-serif;margin:0 0 10px}
+.bars{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:12px 0 10px}
+.bars i{display:block;height:100%}
+.legend{list-style:none;padding:0;margin:0;font-size:14px;display:grid;gap:4px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 32px}
+@media(max-width:760px){.sched{grid-template-columns:minmax(0,1fr)}.blk{grid-template-columns:5.6em minmax(0,1fr) auto}.blk li{grid-template-columns:minmax(0,1fr) auto}.blk li span:first-child{display:none}}
+@media(max-width:600px){.head{flex-direction:column;align-items:stretch}.ctrl{justify-content:space-between}nav a{padding:12px 12px 11px;font-size:17px}.mark{width:42px;height:42px}}
+@media(prefers-reduced-motion:reduce){.track{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="bar">
+  <div class="brand">
+   <div class="mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="34" height="34"><ellipse cx="20" cy="20" rx="17" ry="10.5" transform="rotate(-35 20 20)" fill="#006747"/><path d="M13 27 27 13" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M17 20l3 3M20 17l3 3M14 23l3 3M23 14l3 3" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="25" y="26" width="9" height="6" rx="1.5" fill="#418FDE"/></svg></div>
+   <div><h1>Tulane Flag Football</h1><p class="sub">8U · Port Orange Parks &amp; Rec · Practice Tue &amp; Thu, 5:30 PM</p></div>
+  </div>
+  <nav aria-label="Pages">
+   <a href="#offense" data-p="offense">Offense</a>
+   <a href="#defense" data-p="defense">Defense</a>
+   <a href="#practice" data-p="practice">Practice</a>
+  </nav>
+ </div>
+</header>
+<main>
+ <section id="p-offense" aria-labelledby="h-off">
+  <div class="head"><div><h2 id="h-off">Offensive plays</h2><p class="lede">Swipe or use the arrows. Each play runs on its own when you land on it. Tap <b>Run play</b> to watch it again.</p></div>
+   <div class="ctrl"><button class="ghost" data-prev aria-label="Previous play">&#8592;</button><span class="count" aria-live="polite"></span><button class="ghost" data-next aria-label="Next play">&#8594;</button></div></div>
+  <div class="track" tabindex="0" aria-label="Offensive plays"><article class="slide" data-n="1" data-label="Play 1: Verticals"><div class="st"><div class="num">1</div><h3>Verticals</h3><button data-run>&#9654; Run play</button></div><div class="dia"><svg viewBox="0 0 944 560" role="img" aria-label="Route diagram for play 1" >
+<defs>
+<marker id="a1_0" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#D62839"/></marker>
+<marker id="a1_1" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#F08A00"/></marker>
+<marker id="a1_2" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#1E9E55"/></marker>
+<marker id="a1_3" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#1D6FE0"/></marker>
+<marker id="a1_4" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#7A3CC3"/></marker>
+<marker id="a1_5" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#E0409A"/></marker>
+</defs>
+<line x1="0" y1="2.7" x2="944" y2="2.7" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="62.7" x2="944" y2="62.7" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="122.7" x2="944" y2="122.7" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="182.7" x2="944" y2="182.7" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="242.7" x2="944" y2="242.7" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="302.7" x2="944" y2="302.7" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="362.7" x2="944" y2="362.7" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="422.7" x2="944" y2="422.7" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="482.7" x2="944" y2="482.7" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="542.7" x2="944" y2="542.7" stroke="#e4e8e2" stroke-width="2"/>
+<path data-route="url(#a1_0)" d="M 146.0 365.4 C 77.7 306.7 39.3 226.6 36.0 106.6" fill="none" stroke="#D62839" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a1_0)"/>
+<path data-route="url(#a1_1)" d="M 299.4 365.4 L 286.1 106.6" fill="none" stroke="#F08A00" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a1_1)"/>
+<path data-route="url(#a1_3)" d="M 452.8 346.7 L 446.2 266.7 L 410.2 263.7" fill="none" stroke="#1D6FE0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a1_3)"/>
+<path data-route="url(#a1_2)" d="M 511.2 474.7 C 574.5 488.1 632.9 472.1 671.2 450.7" fill="none" stroke="#1E9E55" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a1_2)"/>
+<path data-route="url(#a1_4)" d="M 741.3 338.7 L 721.3 93.3" fill="none" stroke="#7A3CC3" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a1_4)"/>
+<path data-route="url(#a1_5)" d="M 859.6 338.7 C 874.7 253.3 899.7 173.3 908.0 71.9" fill="none" stroke="#E0409A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a1_5)"/>
+<text x="474.5" y="257.7" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="20" fill="#14171a" stroke="#fff" stroke-width="4" paint-order="stroke" aria-hidden="true">8</text>
+<circle cx="149.4" cy="381.4" r="13.0" fill="#D62839" stroke="#14171a" stroke-width="2"/>
+<circle cx="299.4" cy="381.4" r="13.0" fill="#F08A00" stroke="#14171a" stroke-width="2"/>
+<rect x="439.8" y="349.7" width="26.0" height="26.0" rx="4" fill="#1D6FE0" stroke="#14171a" stroke-width="2"/>
+<circle cx="501.2" cy="469.4" r="13.0" fill="#1E9E55" stroke="#14171a" stroke-width="2"/>
+<circle cx="741.3" cy="352.0" r="13.0" fill="#7A3CC3" stroke="#14171a" stroke-width="2"/>
+<circle cx="859.6" cy="352.0" r="13.0" fill="#E0409A" stroke="#14171a" stroke-width="2"/>
+<circle cx="461.2" cy="469.4" r="14.0" fill="#14171a"/><text x="461.2" y="473.9" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="12" fill="#fff">QB</text>
+</svg></div></article><article class="slide" data-n="2" data-label="Play 2: Motion Sevens"><div class="st"><div class="num">2</div><h3>Motion Sevens</h3><button data-run>&#9654; Run play</button></div><div class="dia"><svg viewBox="0 0 944 560" role="img" aria-label="Route diagram for play 2" >
+<defs>
+<marker id="a2_0" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#D62839"/></marker>
+<marker id="a2_1" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#F08A00"/></marker>
+<marker id="a2_2" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#1E9E55"/></marker>
+<marker id="a2_3" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#1D6FE0"/></marker>
+<marker id="a2_4" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#7A3CC3"/></marker>
+<marker id="a2_5" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#E0409A"/></marker>
+<marker id="a2_ink" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#14171a"/></marker>
+</defs>
+<line x1="0" y1="40.0" x2="944" y2="40.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="100.0" x2="944" y2="100.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="160.0" x2="944" y2="160.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="220.0" x2="944" y2="220.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="280.0" x2="944" y2="280.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="340.0" x2="944" y2="340.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="400.0" x2="944" y2="400.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="460.0" x2="944" y2="460.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="520.0" x2="944" y2="520.0" stroke="#e4e8e2" stroke-width="2"/>
+<path data-route="url(#a2_0)" d="M 64.9 389.1 L 59.2 347.4 L 184.5 310.7" fill="none" stroke="#D62839" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a2_0)"/>
+<path data-route="url(#a2_1)" d="M 228.9 452.9 C 200.0 497.0 132.5 492.1 93.9 452.9" fill="none" stroke="#F08A00" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a2_1)"/>
+<path data-route="url(#a2_3)" d="M 416.1 413.6 L 418.0 249.3 L 302.2 151.3" fill="none" stroke="#1D6FE0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a2_3)"/>
+<path data-route="url(#a2_2)" d="M 473.9 428.4 C 502.9 421.0 512.5 408.7 514.4 372.0 L 527.9 36.0" fill="none" stroke="#1E9E55" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a2_2)"/>
+<path data-route="url(#a2_4)" d="M 653.3 425.9 L 636.0 232.2 L 773.0 143.9" fill="none" stroke="#7A3CC3" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a2_4)"/>
+<path data-route="url(#a2_5)" d="M 904.1 440.6 L 898.4 394.0 L 209.6 394.0" fill="none" stroke="#E0409A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a2_5)"/>
+<text x="36.0" y="340.2" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="20" fill="#14171a" stroke="#fff" stroke-width="4" paint-order="stroke" aria-hidden="true">3</text>
+<text x="437.3" y="239.6" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="20" fill="#14171a" stroke="#fff" stroke-width="4" paint-order="stroke" aria-hidden="true">7</text>
+<text x="603.2" y="207.8" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="20" fill="#14171a" stroke="#fff" stroke-width="4" paint-order="stroke" aria-hidden="true">7</text>
+<circle cx="64.9" cy="401.4" r="13.0" fill="#D62839" stroke="#14171a" stroke-width="2"/>
+<circle cx="242.4" cy="452.9" r="13.0" fill="#F08A00" stroke="#14171a" stroke-width="2"/>
+<rect x="401.1" y="415.4" width="26.0" height="26.0" rx="4" fill="#1D6FE0" stroke="#14171a" stroke-width="2"/>
+<circle cx="473.9" cy="433.3" r="13.0" fill="#1E9E55" stroke="#14171a" stroke-width="2"/>
+<circle cx="653.3" cy="440.6" r="13.0" fill="#7A3CC3" stroke="#14171a" stroke-width="2"/>
+<circle cx="908.0" cy="457.8" r="13.0" fill="#E0409A" stroke="#14171a" stroke-width="2"/>
+<circle cx="418.0" cy="524.0" r="14.0" fill="#14171a"/><text x="418.0" y="528.5" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="12" fill="#fff">QB</text>
+</svg></div></article><article class="slide" data-n="3" data-label="Play 3: Arc Cross"><div class="st"><div class="num">3</div><h3>Arc Cross</h3><button data-run>&#9654; Run play</button></div><div class="dia"><svg viewBox="0 0 944 560" role="img" aria-label="Route diagram for play 3" >
+<defs>
+<marker id="a3_0" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#D62839"/></marker>
+<marker id="a3_1" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#F08A00"/></marker>
+<marker id="a3_2" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#1E9E55"/></marker>
+<marker id="a3_3" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#1D6FE0"/></marker>
+<marker id="a3_4" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#7A3CC3"/></marker>
+<marker id="a3_5" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#E0409A"/></marker>
+<marker id="a3_ink" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#14171a"/></marker>
+</defs>
+<line x1="0" y1="40.0" x2="944" y2="40.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="100.0" x2="944" y2="100.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="160.0" x2="944" y2="160.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="220.0" x2="944" y2="220.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="280.0" x2="944" y2="280.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="340.0" x2="944" y2="340.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="400.0" x2="944" y2="400.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="460.0" x2="944" y2="460.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="520.0" x2="944" y2="520.0" stroke="#e4e8e2" stroke-width="2"/>
+<path data-route="url(#a3_0)" d="M 36.0 438.0 L 76.7 36.0" fill="none" stroke="#D62839" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a3_0)"/>
+<path data-route="url(#a3_1)" d="M 206.5 384.6 L 204.6 221.9 L 349.9 140.6" fill="none" stroke="#F08A00" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a3_1)"/>
+<path data-route="url(#a3_3)" d="M 452.6 384.6 L 442.9 226.6 L 615.4 226.6" fill="none" stroke="#1D6FE0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a3_3)"/>
+<path data-route="url(#a3_2)" d="M 760.7 361.3 L 737.5 124.3 L 882.8 43.0" fill="none" stroke="#1E9E55" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a3_2)"/>
+<path data-route="url(#a3_4)" d="M 902.2 426.4 C 863.4 349.7 669.7 291.6 390.6 314.9" fill="none" stroke="#7A3CC3" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a3_4)"/>
+<text x="175.5" y="229.2" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="20" fill="#14171a" stroke="#fff" stroke-width="4" paint-order="stroke" aria-hidden="true">7</text>
+<text x="510.8" y="208.3" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="20" fill="#14171a" stroke="#fff" stroke-width="4" paint-order="stroke" aria-hidden="true">5</text>
+<text x="708.4" y="117.7" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="20" fill="#14171a" stroke="#fff" stroke-width="4" paint-order="stroke" aria-hidden="true">10</text>
+<circle cx="36.0" cy="449.6" r="13.0" fill="#D62839" stroke="#14171a" stroke-width="2"/>
+<circle cx="206.5" cy="398.5" r="13.0" fill="#F08A00" stroke="#14171a" stroke-width="2"/>
+<rect x="447.4" y="390.2" width="26.0" height="26.0" rx="4" fill="#1D6FE0" stroke="#14171a" stroke-width="2"/>
+<circle cx="760.7" cy="377.6" r="13.0" fill="#1E9E55" stroke="#14171a" stroke-width="2"/>
+<circle cx="908.0" cy="435.7" r="13.0" fill="#7A3CC3" stroke="#14171a" stroke-width="2"/>
+<circle cx="466.2" cy="524.0" r="14.0" fill="#14171a"/><text x="466.2" y="528.5" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="12" fill="#fff">QB</text>
+</svg></div></article><article class="slide" data-n="4" data-label="Play 4: Bunch Go"><div class="st"><div class="num">4</div><h3>Bunch Go</h3><button data-run>&#9654; Run play</button></div><div class="dia"><svg viewBox="0 0 944 560" role="img" aria-label="Route diagram for play 4" >
+<defs>
+<marker id="a4_0" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#D62839"/></marker>
+<marker id="a4_1" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#F08A00"/></marker>
+<marker id="a4_2" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#1E9E55"/></marker>
+<marker id="a4_3" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#1D6FE0"/></marker>
+<marker id="a4_4" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#7A3CC3"/></marker>
+<marker id="a4_5" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#E0409A"/></marker>
+</defs>
+<line x1="0" y1="40.0" x2="944" y2="40.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="100.0" x2="944" y2="100.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="160.0" x2="944" y2="160.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="220.0" x2="944" y2="220.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="280.0" x2="944" y2="280.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="340.0" x2="944" y2="340.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="400.0" x2="944" y2="400.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="460.0" x2="944" y2="460.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="520.0" x2="944" y2="520.0" stroke="#e4e8e2" stroke-width="2"/>
+<path data-route="url(#a4_0)" d="M 66.0 363.3 L 36.0 168.4" fill="none" stroke="#D62839" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a4_0)"/>
+<path data-route="url(#a4_1)" d="M 127.8 436.7 L 360.8 453.7" fill="none" stroke="#F08A00" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 8" marker-end="url(#a4_1)"/>
+<path data-route="url(#a4_2)" d="M 115.4 287.1 L 97.8 55.5" fill="none" stroke="#1E9E55" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a4_2)"/>
+<path data-route="url(#a4_4)" d="M 166.6 357.7 L 186.0 123.3" fill="none" stroke="#7A3CC3" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a4_4)"/>
+<path d="M 401.4 315.3 L 399.6 224.9" fill="none" stroke="#1D6FE0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="390.6" y1="224.9" x2="408.6" y2="224.9" stroke="#1D6FE0" stroke-width="4.5" stroke-linecap="round"/>
+<path data-route="url(#a4_5)" d="M 908.0 321.0 L 902.7 140.2" fill="none" stroke="#E0409A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a4_5)"/>
+<circle cx="66.0" cy="377.4" r="13.0" fill="#D62839" stroke="#14171a" stroke-width="2"/>
+<circle cx="110.1" cy="433.9" r="13.0" fill="#F08A00" stroke="#14171a" stroke-width="2"/>
+<circle cx="115.4" cy="301.2" r="13.0" fill="#1E9E55" stroke="#14171a" stroke-width="2"/>
+<circle cx="166.6" cy="371.8" r="13.0" fill="#7A3CC3" stroke="#14171a" stroke-width="2"/>
+<rect x="390.2" y="322.1" width="26.0" height="26.0" rx="4" fill="#1D6FE0" stroke="#14171a" stroke-width="2"/>
+<circle cx="908.0" cy="335.1" r="13.0" fill="#E0409A" stroke="#14171a" stroke-width="2"/>
+<circle cx="422.6" cy="504.5" r="14.0" fill="#14171a"/><text x="422.6" y="509.0" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="12" fill="#fff">QB</text>
+</svg></div></article><article class="slide" data-n="5" data-label="Play 5: Reverse Pass-Run Option"><div class="st"><div class="num">5</div><h3>Reverse Pass-Run Option</h3><button data-run>&#9654; Run play</button></div><div class="dia"><svg viewBox="0 0 944 560" role="img" aria-label="Route diagram for play 5" >
+<defs>
+<marker id="a5_0" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#D62839"/></marker>
+<marker id="a5_1" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#F08A00"/></marker>
+<marker id="a5_2" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#1E9E55"/></marker>
+<marker id="a5_3" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#1D6FE0"/></marker>
+<marker id="a5_4" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#7A3CC3"/></marker>
+<marker id="a5_5" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#E0409A"/></marker>
+<marker id="a5_ink" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#14171a"/></marker>
+</defs>
+<line x1="0" y1="40.0" x2="944" y2="40.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="100.0" x2="944" y2="100.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="160.0" x2="944" y2="160.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="220.0" x2="944" y2="220.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="280.0" x2="944" y2="280.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="340.0" x2="944" y2="340.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="400.0" x2="944" y2="400.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="460.0" x2="944" y2="460.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="520.0" x2="944" y2="520.0" stroke="#e4e8e2" stroke-width="2"/>
+<path data-route="url(#a5_0)" d="M 167.2 390.5 L 167.2 254.2 L 321.5 125.0" fill="none" stroke="#D62839" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a5_0)"/>
+<path data-route="url(#a5_1)" d="M 264.4 435.0 C 287.6 491.0 344.7 524.0 406.4 521.1 C 506.7 515.4 568.5 505.3 622.5 495.3" fill="none" stroke="#F08A00" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a5_1)"/>
+<path data-route="url(#a5_2)" d="M 333.9 371.9 L 355.5 261.3 L 549.9 208.2" fill="none" stroke="#1E9E55" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a5_2)"/>
+<path data-route="url(#a5_3)" d="M 426.5 373.3 C 437.3 333.1 491.3 304.4 641.0 291.5" fill="none" stroke="#1D6FE0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a5_3)"/>
+<path data-route="url(#a5_4)" d="M 499.0 369.0 L 529.9 36.0" fill="none" stroke="#7A3CC3" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a5_4)"/>
+<path data-route="url(#a5_5)" d="M 881.8 360.4 L 908.0 136.5" fill="none" stroke="#E0409A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a5_5)"/>
+<path data-route="url(#a5_ink)" d="M 411.0 501.0 C 321.5 480.9 151.8 476.6 90.0 397.7 C 36.0 318.8 43.7 225.5 59.2 139.3" fill="none" stroke="#14171a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a5_ink)"/>
+<text x="326.2" y="259.2" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="20" fill="#14171a" stroke="#fff" stroke-width="4" paint-order="stroke" aria-hidden="true">5</text>
+<circle cx="167.2" cy="402.0" r="13.0" fill="#D62839" stroke="#14171a" stroke-width="2"/>
+<circle cx="259.8" cy="426.4" r="13.0" fill="#F08A00" stroke="#14171a" stroke-width="2"/>
+<circle cx="332.3" cy="380.5" r="13.0" fill="#1E9E55" stroke="#14171a" stroke-width="2"/>
+<rect x="408.8" y="374.6" width="26.0" height="26.0" rx="4" fill="#1D6FE0" stroke="#14171a" stroke-width="2"/>
+<circle cx="499.0" cy="379.0" r="13.0" fill="#7A3CC3" stroke="#14171a" stroke-width="2"/>
+<circle cx="881.8" cy="371.9" r="13.0" fill="#E0409A" stroke="#14171a" stroke-width="2"/>
+<circle cx="418.8" cy="509.6" r="14.0" fill="#14171a"/><text x="418.8" y="514.1" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="12" fill="#fff">QB</text>
+</svg></div></article><article class="slide" data-n="6" data-label="Play 6: Center Wrap"><div class="st"><div class="num">6</div><h3>Center Wrap</h3><button data-run>&#9654; Run play</button></div><div class="dia"><svg viewBox="0 0 944 560" role="img" aria-label="Route diagram for play 6" >
+<defs>
+<marker id="a6_0" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#D62839"/></marker>
+<marker id="a6_1" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#F08A00"/></marker>
+<marker id="a6_2" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#1E9E55"/></marker>
+<marker id="a6_3" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#1D6FE0"/></marker>
+<marker id="a6_4" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#7A3CC3"/></marker>
+<marker id="a6_5" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#E0409A"/></marker>
+<marker id="a6_ink" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#14171a"/></marker>
+</defs>
+<line x1="0" y1="40.0" x2="944" y2="40.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="100.0" x2="944" y2="100.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="160.0" x2="944" y2="160.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="220.0" x2="944" y2="220.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="280.0" x2="944" y2="280.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="340.0" x2="944" y2="340.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="400.0" x2="944" y2="400.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="460.0" x2="944" y2="460.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="520.0" x2="944" y2="520.0" stroke="#e4e8e2" stroke-width="2"/>
+<path data-route="url(#a6_0)" d="M 191.0 339.9 L 181.3 166.0 L 349.9 36.0" fill="none" stroke="#D62839" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a6_0)"/>
+<path data-route="url(#a6_1)" d="M 297.6 360.2 C 320.9 292.7 446.8 253.8 596.0 247.1" fill="none" stroke="#F08A00" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a6_1)"/>
+<path data-route="url(#a6_3)" d="M 489.4 343.3 C 253.0 326.4 78.6 284.2 36.0 106.9" fill="none" stroke="#1D6FE0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a6_3)"/>
+<path data-route="url(#a6_2)" d="M 470.1 473.3 C 388.7 524.0 253.0 520.6 198.8 456.5" fill="none" stroke="#1E9E55" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a6_2)"/>
+<path data-route="url(#a6_4)" d="M 661.9 345.0 L 648.3 162.6 L 404.2 162.6" fill="none" stroke="#7A3CC3" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a6_4)"/>
+<path data-route="url(#a6_5)" d="M 816.9 334.9 L 762.7 161.0 L 908.0 161.0" fill="none" stroke="#E0409A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a6_5)"/>
+<text x="129.0" y="171.0" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="20" fill="#14171a" stroke="#fff" stroke-width="4" paint-order="stroke" aria-hidden="true">7</text>
+<text x="654.2" y="150.8" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="20" fill="#14171a" stroke="#fff" stroke-width="4" paint-order="stroke" aria-hidden="true">10</text>
+<text x="733.6" y="157.5" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="20" fill="#14171a" stroke="#fff" stroke-width="4" paint-order="stroke" aria-hidden="true">10</text>
+<circle cx="191.0" cy="353.5" r="13.0" fill="#D62839" stroke="#14171a" stroke-width="2"/>
+<circle cx="297.6" cy="368.7" r="13.0" fill="#F08A00" stroke="#14171a" stroke-width="2"/>
+<rect x="499.7" y="343.8" width="26.0" height="26.0" rx="4" fill="#1D6FE0" stroke="#14171a" stroke-width="2"/>
+<circle cx="481.7" cy="464.9" r="13.0" fill="#1E9E55" stroke="#14171a" stroke-width="2"/>
+<circle cx="661.9" cy="356.8" r="13.0" fill="#7A3CC3" stroke="#14171a" stroke-width="2"/>
+<circle cx="816.9" cy="343.3" r="13.0" fill="#E0409A" stroke="#14171a" stroke-width="2"/>
+<circle cx="535.9" cy="464.9" r="14.0" fill="#14171a"/><text x="535.9" y="469.4" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="12" fill="#fff">QB</text>
+</svg></div></article><article class="slide" data-n="7" data-label="Play 7: Run"><div class="st"><div class="num">7</div><h3>Run</h3><button data-run>&#9654; Run play</button></div><div class="dia"><svg viewBox="0 0 944 560" role="img" aria-label="Route diagram for play 7" >
+<defs>
+<marker id="a7_0" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#D62839"/></marker>
+<marker id="a7_1" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#F08A00"/></marker>
+<marker id="a7_2" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#1E9E55"/></marker>
+<marker id="a7_3" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#1D6FE0"/></marker>
+<marker id="a7_4" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#7A3CC3"/></marker>
+<marker id="a7_5" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#E0409A"/></marker>
+</defs>
+<line x1="0" y1="40.0" x2="944" y2="40.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="100.0" x2="944" y2="100.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="160.0" x2="944" y2="160.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="220.0" x2="944" y2="220.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="280.0" x2="944" y2="280.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="340.0" x2="944" y2="340.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="400.0" x2="944" y2="400.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="460.0" x2="944" y2="460.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="520.0" x2="944" y2="520.0" stroke="#e4e8e2" stroke-width="2"/>
+<path data-route="url(#a7_2)" d="M 367.0 400.2 C 407.3 364.6 456.0 297.8 478.3 226.6" fill="none" stroke="#1E9E55" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a7_2)"/>
+<circle cx="36.0" cy="226.6" r="13.0" fill="#D62839" stroke="#14171a" stroke-width="2"/>
+<circle cx="95.8" cy="326.7" r="13.0" fill="#F08A00" stroke="#14171a" stroke-width="2"/>
+<circle cx="358.7" cy="420.2" r="13.0" fill="#1E9E55" stroke="#14171a" stroke-width="2"/>
+<rect x="405.5" y="178.0" width="26.0" height="26.0" rx="4" fill="#1D6FE0" stroke="#14171a" stroke-width="2"/>
+<circle cx="866.3" cy="139.8" r="13.0" fill="#7A3CC3" stroke="#14171a" stroke-width="2"/>
+<circle cx="908.0" cy="246.6" r="13.0" fill="#E0409A" stroke="#14171a" stroke-width="2"/>
+<circle cx="421.2" cy="420.2" r="14.0" fill="#14171a"/><text x="421.2" y="424.7" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="12" fill="#fff">QB</text>
+</svg></div></article><article class="slide" data-n="8" data-label="Play 8: Loop Read"><div class="st"><div class="num">8</div><h3>Loop Read</h3><button data-run>&#9654; Run play</button></div><div class="dia"><svg viewBox="0 0 944 560" role="img" aria-label="Route diagram for play 8" >
+<defs>
+<marker id="a8_0" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#D62839"/></marker>
+<marker id="a8_1" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#F08A00"/></marker>
+<marker id="a8_2" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#1E9E55"/></marker>
+<marker id="a8_3" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#1D6FE0"/></marker>
+<marker id="a8_4" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#7A3CC3"/></marker>
+<marker id="a8_5" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#E0409A"/></marker>
+<marker id="a8_ink" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#14171a"/></marker>
+</defs>
+<line x1="0" y1="40.0" x2="944" y2="40.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="100.0" x2="944" y2="100.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="160.0" x2="944" y2="160.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="220.0" x2="944" y2="220.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="280.0" x2="944" y2="280.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="340.0" x2="944" y2="340.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="400.0" x2="944" y2="400.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="460.0" x2="944" y2="460.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="520.0" x2="944" y2="520.0" stroke="#e4e8e2" stroke-width="2"/>
+<path data-route="url(#a8_0)" d="M 36.0 340.8 L 37.3 51.4" fill="none" stroke="#D62839" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a8_0)"/>
+<path data-route="url(#a8_1)" d="M 195.9 349.3 L 176.0 142.2 L 265.9 36.0" fill="none" stroke="#F08A00" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a8_1)"/>
+<path data-route="url(#a8_3)" d="M 427.1 330.5 L 420.5 185.0 L 321.4 185.0" fill="none" stroke="#1D6FE0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a8_3)"/>
+<path data-route="url(#a8_2)" d="M 498.4 333.9 L 559.2 279.1 C 542.0 210.7 502.4 150.7 446.9 116.5" fill="none" stroke="#1E9E55" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a8_2)"/>
+<path data-route="url(#a8_4)" d="M 676.8 335.6 L 670.2 202.1 L 766.6 202.1" fill="none" stroke="#7A3CC3" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a8_4)"/>
+<path data-route="url(#a8_5)" d="M 908.0 315.1 L 876.3 44.6" fill="none" stroke="#E0409A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a8_5)"/>
+<text x="152.3" y="133.5" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="20" fill="#14171a" stroke="#fff" stroke-width="4" paint-order="stroke" aria-hidden="true">10</text>
+<text x="427.1" y="184.8" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="20" fill="#14171a" stroke="#fff" stroke-width="4" paint-order="stroke" aria-hidden="true">5</text>
+<text x="637.2" y="195.1" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="20" fill="#14171a" stroke="#fff" stroke-width="4" paint-order="stroke" aria-hidden="true">5</text>
+<text x="486.5" y="130.0" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="20" fill="#14171a" stroke="#fff" stroke-width="4" paint-order="stroke" aria-hidden="true">✳</text>
+<circle cx="36.0" cy="352.8" r="13.0" fill="#D62839" stroke="#14171a" stroke-width="2"/>
+<circle cx="195.9" cy="361.3" r="13.0" fill="#F08A00" stroke="#14171a" stroke-width="2"/>
+<rect x="414.1" y="331.2" width="26.0" height="26.0" rx="4" fill="#1D6FE0" stroke="#14171a" stroke-width="2"/>
+<circle cx="486.5" cy="347.6" r="13.0" fill="#1E9E55" stroke="#14171a" stroke-width="2"/>
+<circle cx="676.8" cy="347.6" r="13.0" fill="#7A3CC3" stroke="#14171a" stroke-width="2"/>
+<circle cx="908.0" cy="327.1" r="13.0" fill="#E0409A" stroke="#14171a" stroke-width="2"/>
+<circle cx="442.9" cy="524.0" r="14.0" fill="#14171a"/><text x="442.9" y="528.5" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="12" fill="#fff">QB</text>
+</svg></div></article><article class="slide" data-n="9" data-label="Play 9: Ten Across"><div class="st"><div class="num">9</div><h3>Ten Across</h3><button data-run>&#9654; Run play</button></div><div class="dia"><svg viewBox="0 0 944 560" role="img" aria-label="Route diagram for play 9" >
+<defs>
+<marker id="a9_0" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#D62839"/></marker>
+<marker id="a9_1" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#F08A00"/></marker>
+<marker id="a9_2" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#1E9E55"/></marker>
+<marker id="a9_3" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#1D6FE0"/></marker>
+<marker id="a9_4" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#7A3CC3"/></marker>
+<marker id="a9_5" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#E0409A"/></marker>
+<marker id="a9_ink" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#14171a"/></marker>
+</defs>
+<line x1="0" y1="40.0" x2="944" y2="40.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="100.0" x2="944" y2="100.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="160.0" x2="944" y2="160.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="220.0" x2="944" y2="220.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="280.0" x2="944" y2="280.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="340.0" x2="944" y2="340.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="400.0" x2="944" y2="400.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="460.0" x2="944" y2="460.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="520.0" x2="944" y2="520.0" stroke="#e4e8e2" stroke-width="2"/>
+<path data-route="url(#a9_0)" d="M 47.2 378.1 L 49.9 196.4 L 192.8 196.4" fill="none" stroke="#D62839" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a9_0)"/>
+<path data-route="url(#a9_1)" d="M 226.3 391.5 L 224.9 299.0 L 128.7 299.0" fill="none" stroke="#F08A00" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a9_1)"/>
+<path data-route="url(#a9_3)" d="M 428.4 346.9 C 429.8 263.3 463.3 213.1 521.8 208.6" fill="none" stroke="#1D6FE0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a9_3)"/>
+<path data-route="url(#a9_2)" d="M 789.5 361.4 L 797.9 218.7 L 871.1 218.7" fill="none" stroke="#1E9E55" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a9_2)"/>
+<path data-route="url(#a9_4)" d="M 825.7 311.2 L 827.1 171.8 L 885.0 107.1" fill="none" stroke="#7A3CC3" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a9_4)"/>
+<path data-route="url(#a9_5)" d="M 867.6 374.8 L 908.0 440.6" fill="none" stroke="#E0409A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a9_5)"/>
+<text x="36.0" y="194.7" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="20" fill="#14171a" stroke="#fff" stroke-width="4" paint-order="stroke" aria-hidden="true">10</text>
+<text x="238.8" y="298.4" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="20" fill="#14171a" stroke="#fff" stroke-width="4" paint-order="stroke" aria-hidden="true">5</text>
+<text x="785.3" y="218.1" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="20" fill="#14171a" stroke="#fff" stroke-width="4" paint-order="stroke" aria-hidden="true">5</text>
+<text x="820.2" y="162.3" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="20" fill="#14171a" stroke="#fff" stroke-width="4" paint-order="stroke" aria-hidden="true">10</text>
+<circle cx="47.2" cy="386.0" r="11.9" fill="#D62839" stroke="#14171a" stroke-width="2"/>
+<circle cx="226.3" cy="399.3" r="11.9" fill="#F08A00" stroke="#14171a" stroke-width="2"/>
+<rect x="416.6" y="354.0" width="23.8" height="23.8" rx="4" fill="#1D6FE0" stroke="#14171a" stroke-width="2"/>
+<circle cx="789.5" cy="369.2" r="11.9" fill="#1E9E55" stroke="#14171a" stroke-width="2"/>
+<circle cx="825.7" cy="319.0" r="11.9" fill="#7A3CC3" stroke="#14171a" stroke-width="2"/>
+<circle cx="862.0" cy="368.1" r="11.9" fill="#E0409A" stroke="#14171a" stroke-width="2"/>
+<circle cx="435.4" cy="452.9" r="12.9" fill="#14171a"/><text x="435.4" y="457.4" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="12" fill="#fff">QB</text>
+</svg></div></article><article class="slide" data-n="10" data-label="Play 10: Jet Wheel"><div class="st"><div class="num">10</div><h3>Jet Wheel</h3><button data-run>&#9654; Run play</button></div><div class="dia"><svg viewBox="0 0 944 560" role="img" aria-label="Route diagram for play 10" >
+<defs>
+<marker id="a10_0" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#D62839"/></marker>
+<marker id="a10_1" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#F08A00"/></marker>
+<marker id="a10_2" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#1E9E55"/></marker>
+<marker id="a10_3" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#1D6FE0"/></marker>
+<marker id="a10_4" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#7A3CC3"/></marker>
+<marker id="a10_5" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#E0409A"/></marker>
+</defs>
+<line x1="0" y1="40.0" x2="944" y2="40.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="100.0" x2="944" y2="100.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="160.0" x2="944" y2="160.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="220.0" x2="944" y2="220.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="280.0" x2="944" y2="280.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="340.0" x2="944" y2="340.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="400.0" x2="944" y2="400.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="460.0" x2="944" y2="460.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="520.0" x2="944" y2="520.0" stroke="#e4e8e2" stroke-width="2"/>
+<path data-route="url(#a10_0)" d="M 63.3 369.1 L 36.0 478.9" fill="none" stroke="#D62839" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a10_0)"/>
+<path data-route="url(#a10_2)" d="M 89.3 298.7 L 96.7 184.5 L 244.7 164.3" fill="none" stroke="#1E9E55" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a10_2)"/>
+<path data-route="url(#a10_1)" d="M 99.3 395.7 L 494.7 412.8" fill="none" stroke="#F08A00" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 8" marker-end="url(#a10_1)"/>
+<path data-route="url(#a10_1)" d="M 504.7 412.8 C 604.7 430.9 804.7 420.3 864.7 366.9 C 898.0 324.3 908.0 196.3 899.3 94.9" fill="none" stroke="#F08A00" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a10_1)"/>
+<path data-route="url(#a10_4)" d="M 98.0 341.3 C 61.3 324.3 44.7 238.9 50.0 119.5" fill="none" stroke="#7A3CC3" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a10_4)"/>
+<path data-route="url(#a10_3)" d="M 444.7 308.3 L 444.7 81.1" fill="none" stroke="#1D6FE0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a10_3)"/>
+<path data-route="url(#a10_5)" d="M 851.3 292.3 L 852.0 233.6 L 779.3 203.7" fill="none" stroke="#E0409A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a10_5)"/>
+<text x="85.3" y="181.0" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="20" fill="#14171a" stroke="#fff" stroke-width="4" paint-order="stroke" aria-hidden="true">7</text>
+<text x="861.3" y="224.7" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="20" fill="#14171a" stroke="#fff" stroke-width="4" paint-order="stroke" aria-hidden="true">3</text>
+<circle cx="63.3" cy="356.3" r="11.7" fill="#D62839" stroke="#14171a" stroke-width="2"/>
+<circle cx="89.3" cy="306.1" r="11.7" fill="#1E9E55" stroke="#14171a" stroke-width="2"/>
+<circle cx="91.3" cy="393.6" r="11.7" fill="#F08A00" stroke="#14171a" stroke-width="2"/>
+<circle cx="104.7" cy="347.7" r="11.7" fill="#7A3CC3" stroke="#14171a" stroke-width="2"/>
+<rect x="436.3" y="317.9" width="23.3" height="23.3" rx="4" fill="#1D6FE0" stroke="#14171a" stroke-width="2"/>
+<circle cx="851.3" cy="300.8" r="11.7" fill="#E0409A" stroke="#14171a" stroke-width="2"/>
+<circle cx="456.7" cy="443.7" r="12.7" fill="#14171a"/><text x="456.7" y="448.2" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="12" fill="#fff">QB</text>
+</svg></div></article><article class="slide" data-n="11" data-label="Play 11: Crossers"><div class="st"><div class="num">11</div><h3>Crossers</h3><button data-run>&#9654; Run play</button></div><div class="dia"><svg viewBox="0 0 944 560" role="img" aria-label="Route diagram for play 11" >
+<defs>
+<marker id="a11_0" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#D62839"/></marker>
+<marker id="a11_1" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#F08A00"/></marker>
+<marker id="a11_2" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#1E9E55"/></marker>
+<marker id="a11_3" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#1D6FE0"/></marker>
+<marker id="a11_4" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#7A3CC3"/></marker>
+<marker id="a11_5" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#E0409A"/></marker>
+</defs>
+<line x1="0" y1="59.4" x2="944" y2="59.4" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="119.4" x2="944" y2="119.4" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="179.4" x2="944" y2="179.4" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="239.4" x2="944" y2="239.4" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="299.4" x2="944" y2="299.4" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="359.4" x2="944" y2="359.4" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="419.4" x2="944" y2="419.4" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="479.4" x2="944" y2="479.4" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="539.4" x2="944" y2="539.4" stroke="#e4e8e2" stroke-width="2"/>
+<path data-route="url(#a11_0)" d="M 36.0 405.5 L 36.0 36.0" fill="none" stroke="#D62839" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a11_0)"/>
+<path data-route="url(#a11_1)" d="M 217.7 405.5 L 217.7 359.4 L 726.3 359.4" fill="none" stroke="#F08A00" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a11_1)"/>
+<path data-route="url(#a11_2)" d="M 335.8 497.9 C 254.0 510.1 126.8 503.1 90.5 450.8 L 81.4 371.4" fill="none" stroke="#1E9E55" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a11_2)"/>
+<path data-route="url(#a11_3)" d="M 472.0 405.5 L 472.0 299.4 L 435.7 311.4" fill="none" stroke="#1D6FE0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a11_3)"/>
+<path data-route="url(#a11_4)" d="M 726.3 405.5 L 726.3 383.4 L 217.7 383.4" fill="none" stroke="#7A3CC3" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a11_4)"/>
+<path data-route="url(#a11_5)" d="M 908.0 405.5 L 908.0 36.0" fill="none" stroke="#E0409A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a11_5)"/>
+<text x="190.4" y="350.4" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="20" fill="#14171a" stroke="#fff" stroke-width="4" paint-order="stroke" aria-hidden="true">5</text>
+<text x="759.0" y="374.4" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="20" fill="#14171a" stroke="#fff" stroke-width="4" paint-order="stroke" aria-hidden="true">3</text>
+<text x="504.7" y="290.4" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="20" fill="#14171a" stroke="#fff" stroke-width="4" paint-order="stroke" aria-hidden="true">10</text>
+<circle cx="36.0" cy="419.4" r="13.0" fill="#D62839" stroke="#14171a" stroke-width="2"/>
+<circle cx="217.7" cy="419.4" r="13.0" fill="#F08A00" stroke="#14171a" stroke-width="2"/>
+<circle cx="344.8" cy="506.6" r="13.0" fill="#1E9E55" stroke="#14171a" stroke-width="2"/>
+<rect x="459.0" y="406.4" width="26.0" height="26.0" rx="4" fill="#1D6FE0" stroke="#14171a" stroke-width="2"/>
+<circle cx="726.3" cy="419.4" r="13.0" fill="#7A3CC3" stroke="#14171a" stroke-width="2"/>
+<circle cx="908.0" cy="419.4" r="13.0" fill="#E0409A" stroke="#14171a" stroke-width="2"/>
+<circle cx="472.0" cy="524.0" r="14.0" fill="#14171a"/><text x="472.0" y="528.5" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="12" fill="#fff">QB</text>
+</svg></div></article><article class="slide" data-n="12" data-label="Play 12: Play-Action Post"><div class="st"><div class="num">12</div><h3>Play-Action Post</h3><button data-run>&#9654; Run play</button></div><div class="dia"><svg viewBox="0 0 944 560" role="img" aria-label="Route diagram for play 12" >
+<defs>
+<marker id="a12_0" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#D62839"/></marker>
+<marker id="a12_1" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#F08A00"/></marker>
+<marker id="a12_2" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#1E9E55"/></marker>
+<marker id="a12_3" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#1D6FE0"/></marker>
+<marker id="a12_4" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#7A3CC3"/></marker>
+<marker id="a12_5" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#E0409A"/></marker>
+</defs>
+<line x1="0" y1="59.4" x2="944" y2="59.4" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="119.4" x2="944" y2="119.4" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="179.4" x2="944" y2="179.4" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="239.4" x2="944" y2="239.4" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="299.4" x2="944" y2="299.4" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="359.4" x2="944" y2="359.4" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="419.4" x2="944" y2="419.4" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="479.4" x2="944" y2="479.4" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="539.4" x2="944" y2="539.4" stroke="#e4e8e2" stroke-width="2"/>
+<path data-route="url(#a12_0)" d="M 36.0 405.5 L 36.0 36.0" fill="none" stroke="#D62839" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a12_0)"/>
+<path data-route="url(#a12_1)" d="M 207.0 405.5 L 207.0 299.4 L 360.9 179.4" fill="none" stroke="#F08A00" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a12_1)"/>
+<path data-route="url(#a12_3)" d="M 446.4 405.5 L 446.4 383.4 L 634.4 383.4" fill="none" stroke="#1D6FE0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a12_3)"/>
+<path data-route="url(#a12_2)" d="M 531.8 497.9 C 511.3 483.9 489.1 476.9 466.9 475.2 C 420.7 471.7 369.4 454.3 326.7 424.7" fill="none" stroke="#1E9E55" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 8" marker-end="url(#a12_2)"/>
+<path d="M 451.5 508.3 L 461.7 487.4" fill="none" stroke="#14171a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path data-route="url(#a12_4)" d="M 668.6 405.5 L 668.6 299.4 L 719.9 299.4" fill="none" stroke="#7A3CC3" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a12_4)"/>
+<path data-route="url(#a12_5)" d="M 908.0 405.5 L 908.0 36.0" fill="none" stroke="#E0409A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a12_5)"/>
+<circle cx="466.9" cy="475.2" r="11" fill="#ffffff" stroke="#14171a" stroke-width="3"/><circle cx="466.9" cy="475.2" r="3.5" fill="#14171a"/>
+<text x="177.9" y="290.4" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="20" fill="#14171a" stroke="#fff" stroke-width="4" paint-order="stroke" aria-hidden="true">10</text>
+<text x="420.7" y="374.4" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="20" fill="#14171a" stroke="#fff" stroke-width="4" paint-order="stroke" aria-hidden="true">3</text>
+<text x="639.6" y="290.4" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="20" fill="#14171a" stroke="#fff" stroke-width="4" paint-order="stroke" aria-hidden="true">10</text>
+<text x="360.9" y="504.6" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="20" fill="#14171a" stroke="#fff" stroke-width="4" paint-order="stroke" aria-hidden="true">RUN FAKE</text>
+<text x="576.3" y="469.7" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="20" fill="#14171a" stroke="#fff" stroke-width="4" paint-order="stroke" aria-hidden="true">MESH</text>
+<circle cx="36.0" cy="419.4" r="13.0" fill="#D62839" stroke="#14171a" stroke-width="2"/>
+<circle cx="207.0" cy="419.4" r="13.0" fill="#F08A00" stroke="#14171a" stroke-width="2"/>
+<rect x="433.4" y="406.4" width="26.0" height="26.0" rx="4" fill="#1D6FE0" stroke="#14171a" stroke-width="2"/>
+<circle cx="531.8" cy="506.6" r="13.0" fill="#1E9E55" stroke="#14171a" stroke-width="2"/>
+<circle cx="668.6" cy="419.4" r="13.0" fill="#7A3CC3" stroke="#14171a" stroke-width="2"/>
+<circle cx="908.0" cy="419.4" r="13.0" fill="#E0409A" stroke="#14171a" stroke-width="2"/>
+<circle cx="446.4" cy="524.0" r="14.0" fill="#14171a"/><text x="446.4" y="528.5" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="12" fill="#fff">QB</text>
+</svg></div></article><article class="slide" data-n="13" data-label="Play 13: Run Left"><div class="st"><div class="num">13</div><h3>Run Left</h3><button data-run>&#9654; Run play</button></div><div class="dia"><svg viewBox="0 0 944 560" role="img" aria-label="Route diagram for play 13" >
+<defs>
+<marker id="a13_0" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#D62839"/></marker>
+<marker id="a13_1" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#F08A00"/></marker>
+<marker id="a13_2" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#1E9E55"/></marker>
+<marker id="a13_3" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#1D6FE0"/></marker>
+<marker id="a13_4" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#7A3CC3"/></marker>
+<marker id="a13_5" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#E0409A"/></marker>
+</defs>
+<line x1="0" y1="40.0" x2="944" y2="40.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="100.0" x2="944" y2="100.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="160.0" x2="944" y2="160.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="220.0" x2="944" y2="220.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="280.0" x2="944" y2="280.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="340.0" x2="944" y2="340.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="400.0" x2="944" y2="400.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="460.0" x2="944" y2="460.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="520.0" x2="944" y2="520.0" stroke="#e4e8e2" stroke-width="2"/>
+<path data-route="url(#a13_0)" d="M 63.6 245.4 L 36.0 132.0" fill="none" stroke="#D62839" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a13_0)"/>
+<path data-route="url(#a13_3)" d="M 314.5 273.7 L 367.7 163.5" fill="none" stroke="#1D6FE0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a13_3)"/>
+<path data-route="url(#a13_1)" d="M 311.6 486.3 L 265.3 270.6" fill="none" stroke="#F08A00" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a13_1)"/>
+<path data-route="url(#a13_2)" d="M 628.5 254.8 L 641.3 132.0" fill="none" stroke="#1E9E55" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a13_2)"/>
+<path data-route="url(#a13_4)" d="M 772.2 226.5 C 786.0 195.0 786.0 147.7 777.1 108.4" fill="none" stroke="#7A3CC3" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a13_4)"/>
+<path data-route="url(#a13_5)" d="M 899.1 234.3 C 908.0 163.5 906.0 100.5 892.3 61.1" fill="none" stroke="#E0409A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a13_5)"/>
+<circle cx="63.6" cy="254.8" r="13.0" fill="#D62839" stroke="#14171a" stroke-width="2"/>
+<rect x="298.6" y="276.4" width="26.0" height="26.0" rx="4" fill="#1D6FE0" stroke="#14171a" stroke-width="2"/>
+<circle cx="317.5" cy="498.9" r="13.0" fill="#F08A00" stroke="#14171a" stroke-width="2"/>
+<circle cx="628.5" cy="265.8" r="13.0" fill="#1E9E55" stroke="#14171a" stroke-width="2"/>
+<circle cx="784.0" cy="250.1" r="13.0" fill="#7A3CC3" stroke="#14171a" stroke-width="2"/>
+<circle cx="899.1" cy="245.4" r="13.0" fill="#E0409A" stroke="#14171a" stroke-width="2"/>
+<circle cx="313.5" cy="420.1" r="14.0" fill="#14171a"/><text x="313.5" y="424.6" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="12" fill="#fff">QB</text>
+</svg></div></article><article class="slide" data-n="14" data-label="Play 14: Reverse"><div class="st"><div class="num">14</div><h3>Reverse</h3><button data-run>&#9654; Run play</button></div><div class="dia"><svg viewBox="0 0 944 560" role="img" aria-label="Route diagram for play 14" >
+<defs>
+<marker id="a14_0" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#D62839"/></marker>
+<marker id="a14_1" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#F08A00"/></marker>
+<marker id="a14_2" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#1E9E55"/></marker>
+<marker id="a14_3" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#1D6FE0"/></marker>
+<marker id="a14_4" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#7A3CC3"/></marker>
+<marker id="a14_5" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#E0409A"/></marker>
+</defs>
+<line x1="0" y1="40.0" x2="944" y2="40.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="100.0" x2="944" y2="100.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="160.0" x2="944" y2="160.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="220.0" x2="944" y2="220.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="280.0" x2="944" y2="280.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="340.0" x2="944" y2="340.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="400.0" x2="944" y2="400.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="460.0" x2="944" y2="460.0" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="520.0" x2="944" y2="520.0" stroke="#e4e8e2" stroke-width="2"/>
+<path data-route="url(#a14_0)" d="M 51.3 319.5 C 137.4 430.7 271.2 470.2 418.5 506.1" fill="none" stroke="#D62839" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a14_0)"/>
+<path data-route="url(#a14_1)" d="M 305.6 256.7 C 233.0 224.4 185.2 161.6 152.6 89.8" fill="none" stroke="#F08A00" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a14_1)"/>
+<path data-route="url(#a14_3)" d="M 500.7 280.0 C 443.3 236.9 395.5 197.5 357.3 172.4" fill="none" stroke="#1D6FE0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a14_3)"/>
+<path data-route="url(#a14_2)" d="M 519.8 513.2 L 343.9 391.2" fill="none" stroke="#1E9E55" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a14_2)"/>
+<path data-route="url(#a14_4)" d="M 735.9 240.5 L 756.9 36.0" fill="none" stroke="#7A3CC3" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a14_4)"/>
+<path data-route="url(#a14_5)" d="M 908.0 220.8 L 896.5 50.4" fill="none" stroke="#E0409A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a14_5)"/>
+<circle cx="36.0" cy="308.7" r="13.0" fill="#D62839" stroke="#14171a" stroke-width="2"/>
+<circle cx="322.8" cy="272.8" r="13.0" fill="#F08A00" stroke="#14171a" stroke-width="2"/>
+<rect x="503.0" y="277.8" width="26.0" height="26.0" rx="4" fill="#1D6FE0" stroke="#14171a" stroke-width="2"/>
+<circle cx="525.5" cy="524.0" r="13.0" fill="#1E9E55" stroke="#14171a" stroke-width="2"/>
+<circle cx="735.9" cy="254.9" r="13.0" fill="#7A3CC3" stroke="#14171a" stroke-width="2"/>
+<circle cx="908.0" cy="233.4" r="13.0" fill="#E0409A" stroke="#14171a" stroke-width="2"/>
+<circle cx="514.1" cy="436.1" r="14.0" fill="#14171a"/><text x="514.1" y="440.6" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="12" fill="#fff">QB</text>
+</svg></div></article><article class="slide" data-n="15" data-label="Play 15: Fake Screen"><div class="st"><div class="num">15</div><h3>Fake Screen</h3><button data-run>&#9654; Run play</button></div><div class="dia"><svg viewBox="0 0 944 560" role="img" aria-label="Route diagram for play 15" >
+<defs>
+<marker id="a15_0" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#D62839"/></marker>
+<marker id="a15_1" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#F08A00"/></marker>
+<marker id="a15_2" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#1E9E55"/></marker>
+<marker id="a15_3" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#1D6FE0"/></marker>
+<marker id="a15_4" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#7A3CC3"/></marker>
+<marker id="a15_5" orient="auto" markerWidth="4" markerHeight="4" refX="2.6" refY="2" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#E0409A"/></marker>
+</defs>
+<line x1="0" y1="13.3" x2="944" y2="13.3" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="73.3" x2="944" y2="73.3" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="133.3" x2="944" y2="133.3" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="193.3" x2="944" y2="193.3" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="253.3" x2="944" y2="253.3" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="313.3" x2="944" y2="313.3" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="373.3" x2="944" y2="373.3" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="433.3" x2="944" y2="433.3" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="493.3" x2="944" y2="493.3" stroke="#e4e8e2" stroke-width="2"/>
+<line x1="0" y1="553.3" x2="944" y2="553.3" stroke="#e4e8e2" stroke-width="2"/>
+<path data-route="url(#a15_0)" d="M 110.6 354.4 C 82.2 288.5 46.7 166.0 36.0 43.5" fill="none" stroke="#D62839" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a15_0)"/>
+<path data-route="url(#a15_3)" d="M 393.5 365.7 L 393.5 313.3 L 441.8 313.3" fill="none" stroke="#1D6FE0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a15_3)"/>
+<path data-route="url(#a15_1)" d="M 394.9 517.4 L 338.0 410.9" fill="none" stroke="#F08A00" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a15_1)"/>
+<path data-route="url(#a15_2)" d="M 743.1 296.0 L 732.5 260.2 L 700.5 227.2" fill="none" stroke="#1E9E55" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 8" marker-end="url(#a15_2)"/>
+<path data-route="url(#a15_2)" d="M 700.5 227.2 C 664.9 156.6 601.0 81.2 526.4 36.0" fill="none" stroke="#1E9E55" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a15_2)"/>
+<path data-route="url(#a15_4)" d="M 817.7 286.6 L 828.4 246.1 L 846.2 233.8" fill="none" stroke="#7A3CC3" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 8" marker-end="url(#a15_4)"/>
+<path data-route="url(#a15_4)" d="M 846.2 233.8 C 871.0 194.3 881.7 118.9 881.7 48.2" fill="none" stroke="#7A3CC3" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a15_4)"/>
+<path data-route="url(#a15_5)" d="M 898.1 297.9 L 908.0 354.4" fill="none" stroke="#E0409A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a15_5)"/>
+<text x="380.7" y="304.3" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="20" fill="#14171a" stroke="#fff" stroke-width="4" paint-order="stroke" aria-hidden="true">5</text>
+<circle cx="110.6" cy="362.0" r="12.0" fill="#D62839" stroke="#14171a" stroke-width="2"/>
+<rect x="381.5" y="361.3" width="23.9" height="23.9" rx="4" fill="#1D6FE0" stroke="#14171a" stroke-width="2"/>
+<circle cx="399.9" cy="524.0" r="12.0" fill="#F08A00" stroke="#14171a" stroke-width="2"/>
+<circle cx="744.5" cy="304.5" r="12.0" fill="#1E9E55" stroke="#14171a" stroke-width="2"/>
+<circle cx="815.6" cy="293.2" r="12.0" fill="#7A3CC3" stroke="#14171a" stroke-width="2"/>
+<circle cx="898.1" cy="302.6" r="12.0" fill="#E0409A" stroke="#14171a" stroke-width="2"/>
+<circle cx="398.4" cy="467.5" r="13.0" fill="#14171a"/><text x="398.4" y="472.0" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="12" fill="#fff">QB</text>
+</svg></div></article></div>
+  <div class="dots" aria-label="Jump to play"></div>
+  <div class="key"><span><svg width="18" height="18"><rect x="2" y="2" width="14" height="14" rx="3" fill="#1D6FE0" stroke="#14171a" stroke-width="1.5"/></svg>Center (always blue)</span><span><svg width="18" height="18"><circle cx="9" cy="9" r="8" fill="#14171a"/></svg>QB</span><span>Numbers on routes = break depth in yards</span><span>Dashed line = fake or motion</span><span>Grey lines = 5 yards</span></div>
+ </section>
+ <section id="p-defense" aria-labelledby="h-def" hidden>
+  <div class="head"><div><h2 id="h-def">Defensive coverages</h2><p class="lede">Line up at least 5 yards off the ball. Go for the flag every time, no holding, and hold the flag up after you pull it.</p></div>
+   <div class="ctrl"><button class="ghost" data-prev aria-label="Previous coverage">&#8592;</button><span class="count" aria-live="polite"></span><button class="ghost" data-next aria-label="Next coverage">&#8594;</button></div></div>
+  <div class="track" tabindex="0" aria-label="Defensive coverages"><article class="slide" data-n="16" data-label="Cover 3"><div class="st"><div class="num">16</div><h3>Cover 3</h3></div><div class="dia"><svg viewBox="0 0 944 560" role="img" aria-label="Defensive coverage diagram"  font-family="Inter, sans-serif"><defs><marker id="arr16" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#14171a"/></marker></defs><g transform="translate(19.8 -61.5) scale(1.19)"><rect x="24" y="64" width="712" height="446" rx="8" fill="#fbfcfa" stroke="#c9ced3" stroke-width="1.5"/><rect x="24" y="64" width="237" height="176" fill="#cfe0f7" fill-opacity="0.55" stroke="#2b6cc4" stroke-width="2"/><text x="142" y="92" text-anchor="middle" font-weight="700" font-size="13.5" fill="#14171a">Deep left</text><circle cx="142" cy="160" r="17" fill="#14171a"/><text x="142" y="165" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">D1</text><rect x="261" y="64" width="238" height="176" fill="#cfe0f7" fill-opacity="0.55" stroke="#2b6cc4" stroke-width="2"/><text x="380" y="92" text-anchor="middle" font-weight="700" font-size="13.5" fill="#14171a">Deep middle</text><circle cx="380" cy="160" r="17" fill="#14171a"/><text x="380" y="165" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">D2</text><rect x="499" y="64" width="237" height="176" fill="#cfe0f7" fill-opacity="0.55" stroke="#2b6cc4" stroke-width="2"/><text x="618" y="92" text-anchor="middle" font-weight="700" font-size="13.5" fill="#14171a">Deep right</text><circle cx="618" cy="160" r="17" fill="#14171a"/><text x="618" y="165" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">D3</text><rect x="24" y="244" width="178" height="140" fill="#f6e3b8" fill-opacity="0.55" stroke="#b8860b" stroke-width="2"/><text x="113.0" y="270" text-anchor="middle" font-weight="700" font-size="13.5" fill="#14171a">Left flat</text><circle cx="113.0" cy="330" r="17" fill="#14171a"/><text x="113.0" y="335" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">D4</text><rect x="202" y="244" width="178" height="140" fill="#f6e3b8" fill-opacity="0.55" stroke="#b8860b" stroke-width="2"/><text x="291.0" y="270" text-anchor="middle" font-weight="700" font-size="13.5" fill="#14171a">Left hook</text><circle cx="291.0" cy="330" r="17" fill="#14171a"/><text x="291.0" y="335" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">D5</text><rect x="380" y="244" width="178" height="140" fill="#f6e3b8" fill-opacity="0.55" stroke="#b8860b" stroke-width="2"/><text x="469.0" y="270" text-anchor="middle" font-weight="700" font-size="13.5" fill="#14171a">Right hook</text><circle cx="469.0" cy="330" r="17" fill="#14171a"/><text x="469.0" y="335" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">D6</text><rect x="558" y="244" width="178" height="140" fill="#f6e3b8" fill-opacity="0.55" stroke="#b8860b" stroke-width="2"/><text x="647.0" y="270" text-anchor="middle" font-weight="700" font-size="13.5" fill="#14171a">Right flat</text><circle cx="647.0" cy="330" r="17" fill="#14171a"/><text x="647.0" y="335" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">D7</text><line x1="24" x2="736" y1="392" y2="392" stroke="#6b7480" stroke-width="2.5"/><text x="380" y="411" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4a5158">LINE OF SCRIMMAGE</text><circle cx="90" cy="430" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="90" y="435" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">O</text><circle cx="200" cy="430" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="200" y="435" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">O</text><circle cx="310" cy="430" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="310" y="435" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">O</text><circle cx="450" cy="430" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="450" y="435" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">O</text><circle cx="560" cy="430" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="560" y="435" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">O</text><circle cx="670" cy="430" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="670" y="435" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">O</text><circle cx="380" cy="484" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="380" y="489" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">QB</text></g></svg></div><ul class="notes"><li>Three deep defenders each own a third.</li><li>Four short defenders cover flat, hook, hook, flat.</li><li>Watch the QB and the ball, not one receiver.</li><li>Weak spot: short passes in the flats.</li></ul></article><article class="slide" data-n="17" data-label="Cover 3 + Rusher"><div class="st"><div class="num">17</div><h3>Cover 3 + Rusher</h3></div><div class="dia"><svg viewBox="0 0 944 560" role="img" aria-label="Defensive coverage diagram"  font-family="Inter, sans-serif"><defs><marker id="arr17" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#14171a"/></marker></defs><g transform="translate(19.8 -61.5) scale(1.19)"><rect x="24" y="64" width="712" height="446" rx="8" fill="#fbfcfa" stroke="#c9ced3" stroke-width="1.5"/><rect x="24" y="64" width="237" height="176" fill="#cfe0f7" fill-opacity="0.55" stroke="#2b6cc4" stroke-width="2"/><text x="142" y="92" text-anchor="middle" font-weight="700" font-size="13.5" fill="#14171a">Deep left</text><circle cx="142" cy="160" r="17" fill="#14171a"/><text x="142" y="165" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">D1</text><rect x="261" y="64" width="238" height="176" fill="#cfe0f7" fill-opacity="0.55" stroke="#2b6cc4" stroke-width="2"/><text x="380" y="92" text-anchor="middle" font-weight="700" font-size="13.5" fill="#14171a">Deep middle</text><circle cx="380" cy="160" r="17" fill="#14171a"/><text x="380" y="165" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">D2</text><rect x="499" y="64" width="237" height="176" fill="#cfe0f7" fill-opacity="0.55" stroke="#2b6cc4" stroke-width="2"/><text x="618" y="92" text-anchor="middle" font-weight="700" font-size="13.5" fill="#14171a">Deep right</text><circle cx="618" cy="160" r="17" fill="#14171a"/><text x="618" y="165" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">D3</text><rect x="24" y="244" width="237" height="106" fill="#f6e3b8" fill-opacity="0.55" stroke="#b8860b" stroke-width="2"/><text x="142.5" y="270" text-anchor="middle" font-weight="700" font-size="13.5" fill="#14171a">Left flat</text><circle cx="142.5" cy="312" r="17" fill="#14171a"/><text x="142.5" y="317" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">D4</text><rect x="261" y="244" width="238" height="106" fill="#f6e3b8" fill-opacity="0.55" stroke="#b8860b" stroke-width="2"/><text x="380.0" y="270" text-anchor="middle" font-weight="700" font-size="13.5" fill="#14171a">Middle hook</text><circle cx="380.0" cy="312" r="17" fill="#14171a"/><text x="380.0" y="317" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">D5</text><rect x="499" y="244" width="237" height="106" fill="#f6e3b8" fill-opacity="0.55" stroke="#b8860b" stroke-width="2"/><text x="617.5" y="270" text-anchor="middle" font-weight="700" font-size="13.5" fill="#14171a">Right flat</text><circle cx="617.5" cy="312" r="17" fill="#14171a"/><text x="617.5" y="317" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">D6</text><line x1="24" x2="736" y1="392" y2="392" stroke="#6b7480" stroke-width="2.5"/><text x="380" y="376" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4a5158">LINE OF SCRIMMAGE</text><path d="M540 389V484H398" fill="none" stroke="#14171a" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#arr17)"/><circle cx="540" cy="370" r="17" fill="#14171a"/><text x="540" y="375" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">R</text><circle cx="80" cy="430" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="80" y="435" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">O</text><circle cx="180" cy="430" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="180" y="435" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">O</text><circle cx="280" cy="430" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="280" y="435" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">O</text><circle cx="380" cy="430" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="380" y="435" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">C</text><circle cx="480" cy="430" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="480" y="435" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">O</text><circle cx="600" cy="430" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="600" y="435" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">O</text><circle cx="380" cy="484" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="380" y="489" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">QB</text></g></svg></div><ul class="notes"><li>Three deep defenders each own a third.</li><li>Four short defenders cover flat, hook, hook, flat.</li><li>Watch the QB and the ball, not one receiver.</li><li>Weak spot: short passes in the flats.</li><li>Rusher starts 5 yards off the ball and goes around screeners, no hands.</li><li>No rushing inside the 5-yard line (no-run zone).</li></ul></article><article class="slide" data-n="18" data-label="Cover 2"><div class="st"><div class="num">18</div><h3>Cover 2</h3></div><div class="dia"><svg viewBox="0 0 944 560" role="img" aria-label="Defensive coverage diagram"  font-family="Inter, sans-serif"><defs><marker id="arr18" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#14171a"/></marker></defs><g transform="translate(19.8 -61.5) scale(1.19)"><rect x="24" y="64" width="712" height="446" rx="8" fill="#fbfcfa" stroke="#c9ced3" stroke-width="1.5"/><rect x="24" y="64" width="356" height="176" fill="#cfe0f7" fill-opacity="0.55" stroke="#2b6cc4" stroke-width="2"/><text x="202" y="92" text-anchor="middle" font-weight="700" font-size="13.5" fill="#14171a">Deep left half</text><circle cx="202" cy="160" r="17" fill="#14171a"/><text x="202" y="165" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">S1</text><rect x="380" y="64" width="356" height="176" fill="#cfe0f7" fill-opacity="0.55" stroke="#2b6cc4" stroke-width="2"/><text x="558" y="92" text-anchor="middle" font-weight="700" font-size="13.5" fill="#14171a">Deep right half</text><circle cx="558" cy="160" r="17" fill="#14171a"/><text x="558" y="165" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">S2</text><rect x="24" y="244" width="142" height="140" fill="#f6e3b8" fill-opacity="0.55" stroke="#b8860b" stroke-width="2"/><text x="95.0" y="270" text-anchor="middle" font-weight="700" font-size="13.5" fill="#14171a">Left flat</text><circle cx="95.0" cy="330" r="17" fill="#14171a"/><text x="95.0" y="335" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">D1</text><rect x="166" y="244" width="142" height="140" fill="#f6e3b8" fill-opacity="0.55" stroke="#b8860b" stroke-width="2"/><text x="237.0" y="270" text-anchor="middle" font-weight="700" font-size="13.5" fill="#14171a">Left hook</text><circle cx="237.0" cy="330" r="17" fill="#14171a"/><text x="237.0" y="335" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">D2</text><rect x="308" y="244" width="142" height="140" fill="#f6e3b8" fill-opacity="0.55" stroke="#b8860b" stroke-width="2"/><text x="379.0" y="270" text-anchor="middle" font-weight="700" font-size="13.5" fill="#14171a">Middle hook</text><circle cx="379.0" cy="330" r="17" fill="#14171a"/><text x="379.0" y="335" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">D3</text><rect x="450" y="244" width="142" height="140" fill="#f6e3b8" fill-opacity="0.55" stroke="#b8860b" stroke-width="2"/><text x="521.0" y="270" text-anchor="middle" font-weight="700" font-size="13.5" fill="#14171a">Right hook</text><circle cx="521.0" cy="330" r="17" fill="#14171a"/><text x="521.0" y="335" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">D4</text><rect x="592" y="244" width="144" height="140" fill="#f6e3b8" fill-opacity="0.55" stroke="#b8860b" stroke-width="2"/><text x="664.0" y="270" text-anchor="middle" font-weight="700" font-size="13.5" fill="#14171a">Right flat</text><circle cx="664.0" cy="330" r="17" fill="#14171a"/><text x="664.0" y="335" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">D5</text><line x1="24" x2="736" y1="392" y2="392" stroke="#6b7480" stroke-width="2.5"/><text x="380" y="411" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4a5158">LINE OF SCRIMMAGE</text><circle cx="90" cy="430" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="90" y="435" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">O</text><circle cx="200" cy="430" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="200" y="435" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">O</text><circle cx="310" cy="430" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="310" y="435" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">O</text><circle cx="450" cy="430" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="450" y="435" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">O</text><circle cx="560" cy="430" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="560" y="435" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">O</text><circle cx="670" cy="430" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="670" y="435" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">O</text><circle cx="380" cy="484" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="380" y="489" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">QB</text></g></svg></div><ul class="notes"><li>Two safeties split the deep field in half.</li><li>Five short defenders cover flat, curl, hook, curl, flat.</li><li>Watch the QB and the ball, not one receiver.</li><li>Weak spot: deep middle, where the halves meet.</li></ul></article><article class="slide" data-n="19" data-label="Cover 2 + Rusher"><div class="st"><div class="num">19</div><h3>Cover 2 + Rusher</h3></div><div class="dia"><svg viewBox="0 0 944 560" role="img" aria-label="Defensive coverage diagram"  font-family="Inter, sans-serif"><defs><marker id="arr19" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#14171a"/></marker></defs><g transform="translate(19.8 -61.5) scale(1.19)"><rect x="24" y="64" width="712" height="446" rx="8" fill="#fbfcfa" stroke="#c9ced3" stroke-width="1.5"/><rect x="24" y="64" width="356" height="176" fill="#cfe0f7" fill-opacity="0.55" stroke="#2b6cc4" stroke-width="2"/><text x="202" y="92" text-anchor="middle" font-weight="700" font-size="13.5" fill="#14171a">Deep left half</text><circle cx="202" cy="160" r="17" fill="#14171a"/><text x="202" y="165" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">S1</text><rect x="380" y="64" width="356" height="176" fill="#cfe0f7" fill-opacity="0.55" stroke="#2b6cc4" stroke-width="2"/><text x="558" y="92" text-anchor="middle" font-weight="700" font-size="13.5" fill="#14171a">Deep right half</text><circle cx="558" cy="160" r="17" fill="#14171a"/><text x="558" y="165" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">S2</text><rect x="24" y="244" width="178" height="106" fill="#f6e3b8" fill-opacity="0.55" stroke="#b8860b" stroke-width="2"/><text x="113.0" y="270" text-anchor="middle" font-weight="700" font-size="13.5" fill="#14171a">Left flat</text><circle cx="113.0" cy="312" r="17" fill="#14171a"/><text x="113.0" y="317" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">D1</text><rect x="202" y="244" width="178" height="106" fill="#f6e3b8" fill-opacity="0.55" stroke="#b8860b" stroke-width="2"/><text x="291.0" y="270" text-anchor="middle" font-weight="700" font-size="13.5" fill="#14171a">Left hook</text><circle cx="291.0" cy="312" r="17" fill="#14171a"/><text x="291.0" y="317" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">D2</text><rect x="380" y="244" width="178" height="106" fill="#f6e3b8" fill-opacity="0.55" stroke="#b8860b" stroke-width="2"/><text x="469.0" y="270" text-anchor="middle" font-weight="700" font-size="13.5" fill="#14171a">Right hook</text><circle cx="469.0" cy="312" r="17" fill="#14171a"/><text x="469.0" y="317" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">D3</text><rect x="558" y="244" width="178" height="106" fill="#f6e3b8" fill-opacity="0.55" stroke="#b8860b" stroke-width="2"/><text x="647.0" y="270" text-anchor="middle" font-weight="700" font-size="13.5" fill="#14171a">Right flat</text><circle cx="647.0" cy="312" r="17" fill="#14171a"/><text x="647.0" y="317" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">D4</text><line x1="24" x2="736" y1="392" y2="392" stroke="#6b7480" stroke-width="2.5"/><text x="380" y="376" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4a5158">LINE OF SCRIMMAGE</text><path d="M540 389V484H398" fill="none" stroke="#14171a" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#arr19)"/><circle cx="540" cy="370" r="17" fill="#14171a"/><text x="540" y="375" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">R</text><circle cx="80" cy="430" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="80" y="435" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">O</text><circle cx="180" cy="430" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="180" y="435" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">O</text><circle cx="280" cy="430" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="280" y="435" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">O</text><circle cx="380" cy="430" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="380" y="435" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">C</text><circle cx="480" cy="430" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="480" y="435" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">O</text><circle cx="600" cy="430" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="600" y="435" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">O</text><circle cx="380" cy="484" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="380" y="489" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">QB</text></g></svg></div><ul class="notes"><li>Two safeties split the deep field in half.</li><li>Five short defenders cover flat, curl, hook, curl, flat.</li><li>Watch the QB and the ball, not one receiver.</li><li>Weak spot: deep middle, where the halves meet.</li><li>Rusher starts 5 yards off the ball and goes around screeners, no hands.</li><li>No rushing inside the 5-yard line (no-run zone).</li></ul></article><article class="slide" data-n="20" data-label="Cover 1"><div class="st"><div class="num">20</div><h3>Cover 1</h3></div><div class="dia"><svg viewBox="0 0 944 560" role="img" aria-label="Defensive coverage diagram"  font-family="Inter, sans-serif"><defs><marker id="arr20" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#14171a"/></marker></defs><g transform="translate(19.8 -61.5) scale(1.19)"><rect x="24" y="64" width="712" height="446" rx="8" fill="#fbfcfa" stroke="#c9ced3" stroke-width="1.5"/><rect x="24" y="64" width="712" height="176" fill="#cfe0f7" fill-opacity="0.55" stroke="#2b6cc4" stroke-width="2"/><text x="380" y="92" text-anchor="middle" font-weight="700" font-size="13.5" fill="#14171a">Deep safety: nothing behind you</text><circle cx="380" cy="160" r="17" fill="#14171a"/><text x="380" y="165" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">S</text><rect x="255" y="272" width="250" height="44" rx="8" fill="#fff" stroke="#6b7480" stroke-width="1.5"/><text x="380" y="290" text-anchor="middle" font-size="13" fill="#14171a">Each defender stays with his man</text><text x="380" y="306" text-anchor="middle" font-size="12" fill="#4a5158">(inside shade, eyes on hips)</text><line x1="24" x2="736" y1="392" y2="392" stroke="#6b7480" stroke-width="2.5"/><text x="380" y="411" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4a5158">LINE OF SCRIMMAGE</text><path d="M90 369V408" fill="none" stroke="#14171a" stroke-width="2" marker-end="url(#arr20)"/><circle cx="90" cy="352" r="17" fill="#14171a"/><text x="90" y="357" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">D1</text><circle cx="90" cy="430" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="90" y="435" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">O</text><path d="M200 369V408" fill="none" stroke="#14171a" stroke-width="2" marker-end="url(#arr20)"/><circle cx="200" cy="352" r="17" fill="#14171a"/><text x="200" y="357" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">D2</text><circle cx="200" cy="430" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="200" y="435" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">O</text><path d="M310 369V408" fill="none" stroke="#14171a" stroke-width="2" marker-end="url(#arr20)"/><circle cx="310" cy="352" r="17" fill="#14171a"/><text x="310" y="357" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">D3</text><circle cx="310" cy="430" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="310" y="435" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">O</text><path d="M450 369V408" fill="none" stroke="#14171a" stroke-width="2" marker-end="url(#arr20)"/><circle cx="450" cy="352" r="17" fill="#14171a"/><text x="450" y="357" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">D4</text><circle cx="450" cy="430" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="450" y="435" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">O</text><path d="M560 369V408" fill="none" stroke="#14171a" stroke-width="2" marker-end="url(#arr20)"/><circle cx="560" cy="352" r="17" fill="#14171a"/><text x="560" y="357" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">D5</text><circle cx="560" cy="430" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="560" y="435" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">O</text><path d="M670 369V408" fill="none" stroke="#14171a" stroke-width="2" marker-end="url(#arr20)"/><circle cx="670" cy="352" r="17" fill="#14171a"/><text x="670" y="357" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">D6</text><circle cx="670" cy="430" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="670" y="435" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">O</text><circle cx="380" cy="484" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="380" y="489" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">QB</text></g></svg></div><ul class="notes"><li>Five defenders each take one receiver and stay with him.</li><li>The safety stays deeper than every receiver.</li><li>Eyes on the hips, then pull the flag.</li><li>Weak spot: a receiver who beats his man.</li></ul></article><article class="slide" data-n="21" data-label="Cover 1 + Rusher"><div class="st"><div class="num">21</div><h3>Cover 1 + Rusher</h3></div><div class="dia"><svg viewBox="0 0 944 560" role="img" aria-label="Defensive coverage diagram"  font-family="Inter, sans-serif"><defs><marker id="arr21" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#14171a"/></marker></defs><g transform="translate(19.8 -61.5) scale(1.19)"><rect x="24" y="64" width="712" height="446" rx="8" fill="#fbfcfa" stroke="#c9ced3" stroke-width="1.5"/><rect x="24" y="64" width="712" height="176" fill="#cfe0f7" fill-opacity="0.55" stroke="#2b6cc4" stroke-width="2"/><text x="380" y="92" text-anchor="middle" font-weight="700" font-size="13.5" fill="#14171a">Deep safety: nothing behind you</text><circle cx="380" cy="160" r="17" fill="#14171a"/><text x="380" y="165" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">S</text><rect x="255" y="272" width="250" height="44" rx="8" fill="#fff" stroke="#6b7480" stroke-width="1.5"/><text x="380" y="290" text-anchor="middle" font-size="13" fill="#14171a">Each defender stays with his man</text><text x="380" y="306" text-anchor="middle" font-size="12" fill="#4a5158">(inside shade, eyes on hips)</text><line x1="24" x2="736" y1="392" y2="392" stroke="#6b7480" stroke-width="2.5"/><text x="380" y="384" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4a5158">LINE OF SCRIMMAGE</text><path d="M540 389V484H398" fill="none" stroke="#14171a" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#arr21)"/><path d="M80 369V408" fill="none" stroke="#14171a" stroke-width="2" marker-end="url(#arr21)"/><circle cx="80" cy="352" r="17" fill="#14171a"/><text x="80" y="357" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">D1</text><path d="M180 369V408" fill="none" stroke="#14171a" stroke-width="2" marker-end="url(#arr21)"/><circle cx="180" cy="352" r="17" fill="#14171a"/><text x="180" y="357" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">D2</text><path d="M280 369V408" fill="none" stroke="#14171a" stroke-width="2" marker-end="url(#arr21)"/><circle cx="280" cy="352" r="17" fill="#14171a"/><text x="280" y="357" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">D3</text><path d="M480 369V408" fill="none" stroke="#14171a" stroke-width="2" marker-end="url(#arr21)"/><circle cx="480" cy="352" r="17" fill="#14171a"/><text x="480" y="357" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">D4</text><path d="M600 369V408" fill="none" stroke="#14171a" stroke-width="2" marker-end="url(#arr21)"/><circle cx="600" cy="352" r="17" fill="#14171a"/><text x="600" y="357" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">D5</text><circle cx="540" cy="352" r="17" fill="#14171a"/><text x="540" y="357" text-anchor="middle" font-weight="700" font-size="13.5" fill="#fff">R</text><circle cx="80" cy="430" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="80" y="435" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">O</text><circle cx="180" cy="430" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="180" y="435" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">O</text><circle cx="280" cy="430" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="280" y="435" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">O</text><circle cx="380" cy="430" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="380" y="435" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">C</text><circle cx="480" cy="430" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="480" y="435" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">O</text><circle cx="600" cy="430" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="600" y="435" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">O</text><circle cx="380" cy="484" r="15" fill="#fff" stroke="#D62839" stroke-width="2.5"/><text x="380" y="489" text-anchor="middle" font-weight="700" font-size="13" fill="#14171a">QB</text></g></svg></div><ul class="notes"><li>Five defenders each take one receiver and stay with him.</li><li>The safety stays deeper than every receiver.</li><li>Eyes on the hips, then pull the flag.</li><li>Weak spot: a receiver who beats his man.</li><li>Rusher starts 5 yards off the ball and goes around screeners, no hands.</li><li>No rushing inside the 5-yard line (no-run zone).</li></ul></article></div>
+  <div class="dots" aria-label="Jump to coverage"></div>
+ </section>
+ <section id="p-practice" aria-labelledby="h-pr" hidden>
+  <div class="head"><div><h2 id="h-pr">Practice schedule</h2><p class="lede">Tuesdays and Thursdays, 5:30–6:30 PM. Sixty minutes, two water breaks.</p></div></div>
+  <div class="sched">
+   <ol class="list"><li class="blk"><time>5:30–5:40</time><b>Warm-up</b><span class="len">10 min</span></li><li class="blk"><time>5:40–6:00</time><b>Offense</b><span class="len">20 min</span><ul><li><span>5:40–5:45</span><span>Routes</span><span>5 min</span></li><li><span>5:45–5:50</span><span>1 v. 1</span><span>5 min</span></li><li><span>5:50–6:00</span><span>Install</span><span>10 min</span></li></ul></li><li class="blk water"><time>6:00–6:03</time><b>Water break</b><span class="len">3 min</span></li><li class="blk"><time>6:03–6:18</time><b>Defense</b><span class="len">15 min</span><ul><li><span>6:03–6:08</span><span>Flag pull drill</span><span>5 min</span></li><li><span>6:08–6:18</span><span>Install</span><span>10 min</span></li></ul></li><li class="blk water"><time>6:18–6:20</time><b>Water break</b><span class="len">2 min</span></li><li class="blk"><time>6:20–6:30</time><b>Scrimmage</b><span class="len">10 min</span></li></ol>
+   <aside class="side"><h3>Where the hour goes</h3><div class="bars" aria-hidden="true"><i style="width:16.667%;background:#9fd3b6"></i><i style="width:33.333%;background:#006747"></i><i style="width:5.000%;background:#418FDE"></i><i style="width:25.000%;background:#0b4f37"></i><i style="width:3.333%;background:#418FDE"></i><i style="width:16.667%;background:#f2c14e"></i></div><ul class="legend"><li><i style="background:#9fd3b6"></i>Warm-up · 10 min</li><li><i style="background:#006747"></i>Offense · 20 min</li><li><i style="background:#418FDE"></i>Water break · 3 min</li><li><i style="background:#0b4f37"></i>Defense · 15 min</li><li><i style="background:#418FDE"></i>Water break · 2 min</li><li><i style="background:#f2c14e"></i>Scrimmage · 10 min</li></ul></aside>
+  </div>
+ </section>
+</main>
+<footer>Tulane 8U Flag Football</footer>
+<script>
+{
+const pages=['offense','defense','practice'];
+function show(){const h=location.hash.slice(1);const p=pages.includes(h)?h:'offense';
+ for(const x of pages){document.getElementById('p-'+x).hidden=x!==p}
+ document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.p===p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(p==='offense'){const s=cur(document.getElementById('p-offense'));if(s)run(s)}}
+window.addEventListener('hashchange',show);
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS='http://www.w3.org/2000/svg';
+const anims=new WeakMap();
+function run(slide){
+ const svg=slide.querySelector('.dia svg');if(!svg)return;
+ const old=anims.get(svg);if(old)cancelAnimationFrame(old.id);
+ svg.querySelectorAll('.mv').forEach(n=>n.remove());
+ const routes=[...svg.querySelectorAll('path[data-route]')].map(p=>{
+  const L=p.getTotalLength();const dashed=p.hasAttribute('stroke-dasharray');
+  const col=p.getAttribute('stroke');
+  if(!dashed){p.style.strokeDasharray=L;p.style.strokeDashoffset=L}else{p.style.opacity=0}
+  p.removeAttribute('marker-end');
+  const d=document.createElementNS(NS,'circle');d.setAttribute('r',10);d.setAttribute('fill',col);d.setAttribute('stroke','#14171a');d.setAttribute('stroke-width',2.5);d.classList.add('mv');
+  const s=p.getPointAtLength(0);d.setAttribute('cx',s.x);d.setAttribute('cy',s.y);svg.appendChild(d);
+  return {p,L,dashed,d,dur:Math.min(3200,Math.max(900,L/240*1000))};
+ });
+ const t0=performance.now()+450;const st={id:0};anims.set(svg,st);
+ function f(now){let live=false;
+  for(const r of routes){let k=(now-t0)/r.dur;k=Math.max(0,Math.min(1,k));if(k<1)live=true;
+   const e=k<.5?2*k*k:1-(-2*k+2)**2/2;const pt=r.p.getPointAtLength(r.L*e);
+   r.d.setAttribute('cx',pt.x);r.d.setAttribute('cy',pt.y);
+   if(r.dashed)r.p.style.opacity=e;else r.p.style.strokeDashoffset=r.L*(1-e);
+   if(k>=1&&!r.done){r.done=1;r.p.setAttribute('marker-end',r.p.dataset.route);r.p.style.strokeDasharray='';r.p.style.strokeDashoffset='';r.p.style.opacity=''}}
+  if(live)st.id=requestAnimationFrame(f)}
+ if(reduce){routes.forEach(r=>{r.p.setAttribute('marker-end',r.p.dataset.route);r.p.style.cssText='';const e=r.p.getPointAtLength(r.L);r.d.setAttribute('cx',e.x);r.d.setAttribute('cy',e.y)});return}
+ st.id=requestAnimationFrame(f);
+}
+function cur(sec){const t=sec.querySelector('.track');const i=Math.round(t.scrollLeft/(t.clientWidth+20));return t.children[i]}
+
+for(const sec of document.querySelectorAll('#p-offense,#p-defense')){
+ const t=sec.querySelector('.track'),slides=[...t.children],dots=sec.querySelector('.dots'),cnt=sec.querySelector('.count');
+ const prev=sec.querySelector('[data-prev]'),next=sec.querySelector('[data-next]');
+ const off=sec.id==='p-offense';
+ dots.innerHTML=slides.map((s,i)=>`<button aria-label="${s.dataset.label}" title="${s.dataset.label}">${s.dataset.n}</button>`).join('');
+ const db=[...dots.children];
+ let idx=-1;
+ const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));t.scrollTo({left:slides[i].offsetLeft-t.offsetLeft,behavior:reduce?'auto':'smooth'})};
+ function upd(){const i=Math.max(0,Math.min(slides.length-1,Math.round(t.scrollLeft/(t.clientWidth+20))));
+  if(i===idx)return;idx=i;cnt.textContent=`${i+1} of ${slides.length}`;prev.disabled=i===0;next.disabled=i===slides.length-1;
+  db.forEach((b,j)=>b.setAttribute('aria-current',j===i));if(off&&!sec.hidden)run(slides[i])}
+ let tm;t.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(upd,90)});
+ prev.addEventListener('click',()=>go(idx-1));next.addEventListener('click',()=>go(idx+1));
+ db.forEach((b,j)=>b.addEventListener('click',()=>go(j)));
+ sec.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(idx+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(idx-1)}});
+ slides.forEach(s=>s.querySelector('[data-run]')?.addEventListener('click',()=>run(s)));
+ const ro=new ResizeObserver(()=>{if(idx>=0)t.scrollLeft=slides[idx].offsetLeft-t.offsetLeft});ro.observe(t);
+ upd();
+}
+show();
+}
+</script>
+</body>
+</html>

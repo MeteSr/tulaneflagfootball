@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "canisters": {
+    "tulane_flag_football": {
+      "type": "assets",
+      "source": ["src/frontend/dist"]
+    }
+  },
+  "output_env_file": ".env"
+}

@@ -1,0 +1,7 @@
+[
+  {
+    "match": "**/*",
+    "headers": { "Cache-Control": "public, max-age=300" },
+    "allow_raw_access": false
+  }
+]

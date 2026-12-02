@@ -1,0 +1,4 @@
+.dfx/
+.env
+*.pem
+node_modules/
