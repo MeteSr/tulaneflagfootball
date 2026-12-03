@@ -38,6 +38,13 @@ jobs:
           echo "Deploying as $(dfx identity get-principal)"
           dfx cycles balance --network ic || true
 
+      - name: Create canister (first deploy only)
+        run: |
+          if ! dfx canister id tulane_flag_football --network ic >/dev/null 2>&1; then
+            # 0.75 T cycles: covers the creation fee and leaves a reserve to run the site.
+            dfx canister create tulane_flag_football --network ic --with-cycles 750000000000
+          fi
+
       - name: Deploy
         run: dfx deploy --network ic --yes
 
