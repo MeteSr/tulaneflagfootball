@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      topup_cycles:
+        description: "Cycles to move from the deploy identity into the site canister (e.g. 100000000000 = 0.1T). Leave blank to skip."
+        required: false
+        default: ""
 
 permissions:
   contents: write   # lets the first run commit canister_ids.json
@@ -45,6 +50,10 @@ jobs:
             dfx canister create tulane_flag_football --network ic --with-cycles 750000000000
           fi
 
+      - name: Top up canister (manual runs only)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.topup_cycles != '' }}
+        run: dfx canister deposit-cycles "${{ inputs.topup_cycles }}" tulane_flag_football --network ic
+
       - name: Deploy
         run: dfx deploy --network ic --yes
 
@@ -52,6 +61,7 @@ jobs:
         run: echo "Live at https://$(dfx canister id tulane_flag_football --network ic).icp0.io"
 
       - name: Save canister id (first deploy only)
+        if: always()
         run: |
           if [ -n "$(git status --porcelain canister_ids.json)" ]; then
             git config user.name "github-actions"
