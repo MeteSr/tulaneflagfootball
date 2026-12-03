@@ -1,7 +1,7 @@
 // Tulane Flag Football – offline service worker.
 // Saves the whole site on first visit; after that it opens from the saved copy
 // instantly and quietly refreshes it whenever there is a connection.
-const CACHE = 'tulane-ff-8a879ce0055e';
+const CACHE = 'tulane-ff-7e529fa45dc6';
 const FILES = ["./", "index.html", "manifest.webmanifest", "fonts/barlow-condensed-latin-600-normal.woff2", "fonts/barlow-condensed-latin-700-normal.woff2", "fonts/barlow-condensed-latin-800-normal.woff2", "fonts/inter-latin-400-normal.woff2", "fonts/inter-latin-600-normal.woff2", "fonts/inter-latin-700-normal.woff2", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
 
 self.addEventListener('install', e => {
@@ -20,13 +20,15 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  const url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== location.origin) return;
+  if (url.pathname.startsWith('/media/') || req.headers.has('range')) return; // video streams straight from the network
   const key = req.mode === 'navigate' ? 'index.html' : req;
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const hit = await cache.match(key, { ignoreSearch: true });
     const net = fetch(req).then(r => {
-      if (r.ok && req.mode !== 'navigate') cache.put(req, r.clone());
+      if (r.status === 200 && req.mode !== 'navigate') cache.put(req, r.clone());
       return r;
     }).catch(() => null);
     if (hit) { e.waitUntil(net); return hit; }
