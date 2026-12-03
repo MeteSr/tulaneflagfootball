@@ -15,6 +15,9 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    env:
+      # CI identities are plaintext by necessity; allow them on mainnet.
+      DFX_WARNING: -mainnet_plaintext_identity
     steps:
       - uses: actions/checkout@v4
 
