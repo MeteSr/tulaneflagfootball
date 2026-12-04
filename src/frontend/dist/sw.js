@@ -1,7 +1,7 @@
 // Tulane Flag Football – offline service worker.
 // Saves the whole site on first visit; after that it opens from the saved copy
 // instantly and quietly refreshes it whenever there is a connection.
-const CACHE = 'tulane-ff-5534a681ab7e';
+const CACHE = 'tulane-ff-b3950d689f2e';
 const FILES = ["./", "index.html", "manifest.webmanifest", "fonts/barlow-condensed-latin-600-normal.woff2", "fonts/barlow-condensed-latin-700-normal.woff2", "fonts/barlow-condensed-latin-800-normal.woff2", "fonts/inter-latin-400-normal.woff2", "fonts/inter-latin-600-normal.woff2", "fonts/inter-latin-700-normal.woff2", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
 
 self.addEventListener('install', e => {
