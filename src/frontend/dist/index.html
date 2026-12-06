@@ -710,13 +710,13 @@ button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
 </main>
 <footer>Tulane 8U Flag Football</footer>
 <div id="sl" hidden role="dialog" aria-modal="true" aria-label="Sideline view">
- <div class="sl-top"><button class="sl-g" aria-label="Back to all plays"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></g></svg><span>All plays</span></button><div class="num"></div><h3></h3><button class="sl-x" aria-label="Close play, back to play sheet">&#10005;</button></div>
+ <div class="sl-top"><button class="sl-g" aria-label="Back to all plays"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></g></svg><span>All plays</span></button><div class="num"></div><h3></h3><button class="sl-x" aria-label="Close sideline view">&#10005;</button></div>
  <div class="stage"></div>
  <p class="hint">Turn your phone sideways for a bigger diagram</p>
  <div class="sl-bar"><button class="sl-prev" aria-label="Previous"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="count"></span><button class="sl-run"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>Run</button><button class="sl-next" aria-label="Next"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
  <div class="sl-pick"></div>
  <div class="sl-grid">
-  <div class="g-top"><div class="seg" role="tablist"><button data-set="offense" role="tab">Offense</button><button data-set="defense" role="tab">Defense</button></div><span class="g-tip">Tap a play to call it</span><button class="sl-x g-x" aria-label="Close play sheet">&#10005;</button></div>
+  <div class="g-top"><div class="seg" role="tablist"><button data-set="offense" role="tab">Offense</button><button data-set="defense" role="tab">Defense</button></div><span class="g-tip">Tap a play to call it</span><button class="sl-x g-x" aria-label="Close sideline view">&#10005;</button></div>
   <div class="g-list"></div>
  </div>
 </div>
@@ -830,8 +830,7 @@ function closeSL(){sl.hidden=true;sl.classList.remove('grid');stage.innerHTML=''
  if(location.hash.slice(1)!==S.set){history.replaceState(null,'','#'+S.set);show()}
  try{const x=document.exitFullscreen||document.webkitExitFullscreen;if(document.fullscreenElement||document.webkitFullscreenElement)x.call(document)}catch(e){}
  try{lock&&lock.release()}catch(e){}lock=null;if(S.go)S.go(S.i);lastFocus&&lastFocus.focus()}
-sl.querySelector('.g-x').addEventListener('click',closeSL);
-sl.querySelector('.sl-top .sl-x').addEventListener('click',()=>{gridShow(S.set);const c=glist.querySelector('[aria-current=true]');(c||glist.querySelector('.g-card'))?.focus()});
+sl.querySelectorAll('.sl-x').forEach(b=>b.addEventListener('click',closeSL));
 sl.querySelector('.sl-g').addEventListener('click',()=>{gridShow(S.set);const c=glist.querySelector('[aria-current=true]');(c||glist.querySelector('.g-card'))?.focus()});
 sl.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>gridShow(b.dataset.set)));
 sl.querySelector('.sl-prev').addEventListener('click',()=>slShow(S.i-1));
