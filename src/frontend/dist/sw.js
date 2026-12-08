@@ -1,8 +1,8 @@
 // Tulane Flag Football – offline service worker.
 // Saves the whole site on first visit; after that it opens from the saved copy
 // instantly and quietly refreshes it whenever there is a connection.
-const CACHE = 'tulane-ff-266a62832d82';
-const FILES = ["./", "index.html", "manifest.webmanifest", "games.ics", "fonts/barlow-condensed-latin-600-normal.woff2", "fonts/barlow-condensed-latin-700-normal.woff2", "fonts/barlow-condensed-latin-800-normal.woff2", "fonts/inter-latin-400-normal.woff2", "fonts/inter-latin-600-normal.woff2", "fonts/inter-latin-700-normal.woff2", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
+const CACHE = 'tulane-ff-54485fe286e5';
+const FILES = ["./", "index.html", "manifest.webmanifest", "fonts/barlow-condensed-latin-600-normal.woff2", "fonts/barlow-condensed-latin-700-normal.woff2", "fonts/barlow-condensed-latin-800-normal.woff2", "fonts/inter-latin-400-normal.woff2", "fonts/inter-latin-600-normal.woff2", "fonts/inter-latin-700-normal.woff2", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -22,7 +22,7 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin) return;
-  if (url.pathname.startsWith('/media/') || req.headers.has('range')) return; // video streams straight from the network
+  if (url.pathname.startsWith('/media/') || url.pathname.endsWith('.ics') || req.headers.has('range')) return; // video streams straight from the network
   const key = req.mode === 'navigate' ? 'index.html' : req;
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
