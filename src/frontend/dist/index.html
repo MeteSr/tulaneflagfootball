@@ -82,6 +82,23 @@ button:disabled{opacity:.35;cursor:default}
 .bars i{display:block;height:100%}
 .legend{list-style:none;padding:0;margin:0;font-size:14px;display:grid;gap:4px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.games{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.game{display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;gap:4px 20px;align-items:center;background:var(--card);color:#14171a;border:1px solid var(--line);border-left:6px solid var(--green);border-radius:14px;padding:14px 18px}
+.gd{display:flex;flex-direction:column;align-items:center;line-height:1}
+.gd span{font:700 14px 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#4d5d55}
+.gd b{font:800 34px 'Barlow Condensed',sans-serif}
+.gv{font:800 clamp(20px,2.6vw,28px)/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.gv small{display:block;font:600 14px Inter,sans-serif;text-transform:none;color:#4d5d55;margin-top:4px}
+.gt{text-align:right;white-space:nowrap}
+.gt b{display:block;font:800 26px/1 'Barlow Condensed',sans-serif}
+.gt span{font-size:14px;color:#4d5d55}
+.game.early .gt b{color:#c25e00}
+.game.next{border-left-color:var(--sky);box-shadow:0 0 0 3px var(--sky)}
+.game.next .gv::before{content:"Next game";display:inline-block;margin:0 10px 4px 0;padding:3px 9px;border-radius:999px;background:var(--sky);color:#fff;font:700 13px Inter,sans-serif;text-transform:none;vertical-align:middle}
+.game.past{opacity:.5}
+.cal{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--green);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
+.cal:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+@media(max-width:600px){.game{grid-template-columns:3.6em minmax(0,1fr);padding:12px 14px;gap:2px 14px}.gt{grid-column:2;text-align:left;display:flex;gap:10px;align-items:baseline}.gt b{font-size:22px}.gd b{font-size:28px}.cal{width:100%;justify-content:center}}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 32px}
 .off{display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:2px 10px;border-radius:999px;background:rgba(255,255,255,.16);font-weight:600;white-space:nowrap}
 .off[hidden]{display:none}
@@ -160,7 +177,7 @@ button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
  .sl-bar .sl-run{order:-1;flex:1 1 100%;min-width:0;min-height:52px;font-size:19px}
 }
 @media(max-width:760px){.sched{grid-template-columns:minmax(0,1fr)}.blk{grid-template-columns:5.6em minmax(0,1fr) auto}.blk li{grid-template-columns:minmax(0,1fr) auto}.blk li span:first-child{display:none}}
-@media(max-width:600px){nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;width:100%}nav a{justify-content:center;padding:12px 2px 11px;font-size:16px;letter-spacing:0}.head{flex-direction:column;align-items:stretch}.ctrl{justify-content:space-between;flex-wrap:wrap}.ctrl [data-sl]{flex:1 1 100%;order:2}nav a{padding:12px 12px 11px;font-size:17px}.mark{width:42px;height:42px}}
+@media(max-width:600px){nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;width:100%}nav a{justify-content:center;padding:12px 2px 11px;font-size:16px;letter-spacing:0}.head{flex-direction:column;align-items:stretch}.ctrl{justify-content:space-between;flex-wrap:wrap}.ctrl [data-sl]{flex:1 1 100%;order:2}nav a{padding:12px 12px 11px;font-size:17px}.mark{width:42px;height:42px}}
 @media(prefers-reduced-motion:reduce){.track{scroll-behavior:auto}}
 </style>
 </head>
@@ -175,6 +192,7 @@ button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
    <a href="#offense" data-p="offense">Offense</a>
    <a href="#defense" data-p="defense">Defense</a>
    <a href="#rules" data-p="rules">Rules</a>
+   <a href="#games" data-p="games">Games</a>
    <a href="#practice" data-p="practice">Practice</a>
   </nav>
  </div>
@@ -700,6 +718,11 @@ button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
   <div class="head"><div><h2 id="h-ru">Key rules</h2><p class="lede">From the Port Orange Parks &amp; Rec Flag Football Rules, updated 11/9/26.</p></div></div>
   <div class="rules"><article class="rcard"><h3>8U-specific</h3><dl><dt>Game time</dt><dd>Two 16-minute halves. The clock stops in the last two minutes of each half for plays like incompletions and out of bounds.</dd><dt>Playing time</dt><dd>Every player must play at least half the game, and coaches track it.</dd><dt>Direct-snap touchdowns</dt><dd>One per player. A second costs a 5-yard penalty. Touchdowns off a handoff or catch are unlimited.</dd><dt>Extra points</dt><dd>1 point from the 5-yard line, pass only. 2 points from the 10-yard line, pass or run.</dd></dl></article><article class="rcard"><h3>Offense</h3><dl><dt>No-run zone</dt><dd>From the 5-yard line in, the offense must pass beyond the line of scrimmage. That includes the 1-point try. No blitzing there, and the QB has 7 seconds.</dd><dt>Blocking</dt><dd>No contact blocking, only stationary screens set about 4 feet from the defender. Penalty is 10 yards.</dd><dt>Ball carrier</dt><dd>No diving, spinning, stiff-arming or ducking the head. The ball is spotted where the hips are when the flag is pulled.</dd><dt>Fumbles and passing</dt><dd>Fumbles are dead where they land, with no change of possession. Laterals are unlimited, but only one forward pass is allowed.</dd><dt>Starting field position</dt><dd>There are no kickoffs or punts. Possession starts at the 5-yard line.</dd></dl></article><article class="rcard"><h3>Defense</h3><dl><dt>Flags</dt><dd>Defenders must go for the flag. Holding, tackling or stripping is illegal.</dd><dt>After a pull</dt><dd>The defender holds the flag up and returns it.</dd><dt>Pass interference</dt><dd>Automatic first down at the spot. In the end zone, the ball goes to the 1-yard line.</dd><dt>Interception in the end zone</dt><dd>The ball comes out to the 5-yard line if downed.</dd></dl></article></div>
  </section>
+ <section id="p-games" aria-labelledby="h-gm" hidden>
+  <div class="head"><div><h2 id="h-gm">January 2027 games</h2><p class="lede">All games at Coraci Park. Check the time: some games start at 5:45 PM instead of 6:45 PM.</p></div>
+   <div class="ctrl"><a class="cal" href="games.ics"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Add all to calendar</a></div></div>
+  <ol class="games"><li class="game" data-d="2027-01-05"><div class="gd"><span>Tue</span><b>5</b><span>Jan</span></div><div class="gv">vs USF-Woodward<small>Coraci Field #1</small></div><div class="gt"><b>6:45 PM</b><span>Tuesday</span></div></li><li class="game" data-d="2027-01-07"><div class="gd"><span>Thu</span><b>7</b><span>Jan</span></div><div class="gv">vs Navy-Monaghan<small>Coraci Field #1</small></div><div class="gt"><b>6:45 PM</b><span>Thursday</span></div></li><li class="game" data-d="2027-01-08"><div class="gd"><span>Fri</span><b>8</b><span>Jan</span></div><div class="gv">vs San Diego State-O&#x27;Donnell<small>Coraci Field #1</small></div><div class="gt"><b>6:45 PM</b><span>Friday</span></div></li><li class="game early" data-d="2027-01-12"><div class="gd"><span>Tue</span><b>12</b><span>Jan</span></div><div class="gv">vs James Madison-Magnan<small>Coraci Field #1</small></div><div class="gt"><b>5:45 PM</b><span>Tuesday</span></div></li><li class="game" data-d="2027-01-14"><div class="gd"><span>Thu</span><b>14</b><span>Jan</span></div><div class="gv">vs Memphis-Jacobs<small>Coraci Field #1</small></div><div class="gt"><b>6:45 PM</b><span>Thursday</span></div></li><li class="game" data-d="2027-01-19"><div class="gd"><span>Tue</span><b>19</b><span>Jan</span></div><div class="gv">vs Army-Servis<small>Coraci Field #1</small></div><div class="gt"><b>6:45 PM</b><span>Tuesday</span></div></li><li class="game" data-d="2027-01-21"><div class="gd"><span>Thu</span><b>21</b><span>Jan</span></div><div class="gv">vs Boise State-Anderson<small>Coraci Field #3</small></div><div class="gt"><b>6:45 PM</b><span>Thursday</span></div></li><li class="game early" data-d="2027-01-26"><div class="gd"><span>Tue</span><b>26</b><span>Jan</span></div><div class="gv">vs James Madison-Magnan<small>Coraci Field #1</small></div><div class="gt"><b>5:45 PM</b><span>Tuesday</span></div></li><li class="game early" data-d="2027-01-28"><div class="gd"><span>Thu</span><b>28</b><span>Jan</span></div><div class="gv">vs Memphis-Jacobs<small>Coraci Field #1</small></div><div class="gt"><b>5:45 PM</b><span>Thursday</span></div></li></ol>
+ </section>
  <section id="p-practice" aria-labelledby="h-pr" hidden>
   <div class="head"><div><h2 id="h-pr">Practice schedule</h2><p class="lede">Tuesdays and Thursdays, 5:30–6:30 PM. Sixty minutes, two water breaks.</p></div></div>
   <div class="sched">
@@ -723,10 +746,13 @@ button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
 <script>
 {
 const SETS={},GO={},THUMBS={};
-const pages=['offense','defense','rules','practice'];
+function markGames(){const d=new Date(),t=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;let found=false;
+ document.querySelectorAll('.game').forEach(g=>{const past=g.dataset.d<t;g.classList.toggle('past',past);const nx=!past&&!found;g.classList.toggle('next',nx);if(nx)found=true})}
+const pages=['offense','defense','rules','games','practice'];
 function show(){const h=location.hash.slice(1);const p=pages.includes(h)?h:'offense';
  for(const x of pages){document.getElementById('p-'+x).hidden=x!==p}
  document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.p===p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(p==='games')markGames();
  if(p==='offense'||p==='defense'){const s=cur(document.getElementById('p-'+p));if(s)run(s)}}
 window.addEventListener('hashchange',show);
 
