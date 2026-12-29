@@ -104,6 +104,7 @@ button:disabled{opacity:.35;cursor:default}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 32px}
 .off{display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:2px 10px;border-radius:999px;background:rgba(255,255,255,.16);font-weight:600;white-space:nowrap}
 .off[hidden]{display:none}
+.upd{font-size:13px;opacity:.75;margin-top:0}
 .sl-open{background:#fff;color:var(--green);border:2px solid var(--green);white-space:nowrap}
 #sl{position:fixed;inset:0;z-index:50;background:#0b1f17;color:#fff;display:grid;height:100vh;height:100dvh;
  grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-columns:minmax(0,1fr);
@@ -188,7 +189,7 @@ button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
  <div class="bar">
   <div class="brand">
    <div class="mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="34" height="34"><ellipse cx="20" cy="20" rx="17" ry="10.5" transform="rotate(-35 20 20)" fill="#006747"/><path d="M13 27 27 13" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M17 20l3 3M20 17l3 3M14 23l3 3M23 14l3 3" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="25" y="26" width="9" height="6" rx="1.5" fill="#418FDE"/></svg></div>
-   <div><h1>Tulane Flag Football</h1><p class="sub">8U · Port Orange Parks &amp; Rec · Practice Tue &amp; Thu, 5:30 PM<span class="off" id="off" hidden></span></p></div>
+   <div><h1>Tulane Flag Football</h1><p class="sub">8U · Port Orange Parks &amp; Rec · Practice Tue &amp; Thu, 5:30 PM<span class="off" id="off" hidden></span></p><p class="sub upd">Updated __BUILD_TIME__</p></div>
   </div>
   <nav aria-label="Pages">
    <a href="#offense" data-p="offense">Offense</a>
@@ -733,7 +734,7 @@ button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
   </div>
  </section>
 </main>
-<footer>Tulane 8U Flag Football</footer>
+<footer>Tulane 8U Flag Football · Updated __BUILD_TIME__</footer>
 <div id="sl" hidden role="dialog" aria-modal="true" aria-label="Sideline view">
  <div class="sl-top"><button class="sl-g" aria-label="Back to all plays"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></g></svg><span>All plays</span></button><div class="num"></div><h3></h3><button class="sl-x" aria-label="Close sideline view">&#10005;</button></div>
  <div class="stage"></div>
@@ -878,7 +879,9 @@ function netState(){if(!navigator.onLine&&navigator.serviceWorker&&navigator.ser
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude(usercontent)?\.(ai|com)$/.test(location.hostname)){
  try{navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{offMsg(navigator.onLine?'\u2713 Saved for offline':'Offline · using saved copy')}).catch(()=>{})}catch(e){}
  addEventListener('offline',netState);addEventListener('online',()=>offMsg('\u2713 Saved for offline'));
- navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='updated')offMsg('\u2713 Updated · saved for offline')});
+ navigator.serviceWorker.addEventListener('message',e=>{if(e.data!=='updated')return;
+  if(document.getElementById('sl').hidden){location.reload()}else{offMsg('New version ready \u00b7 close the play sheet');document.getElementById('sl').addEventListener('click',function w(){if(document.getElementById('sl').hidden){document.removeEventListener('click',w);location.reload()}},{capture:true})}});
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})});
 }
 show();
 }

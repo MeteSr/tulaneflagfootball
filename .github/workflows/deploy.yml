@@ -50,6 +50,13 @@ jobs:
             dfx canister create tulane_flag_football --network ic --with-cycles 750000000000
           fi
 
+      - name: Stamp build time and cache version
+        run: |
+          STAMP="$(TZ=America/New_York date '+%b %-d, %Y, %-I:%M %p ET')"
+          sed -i "s|__BUILD_TIME__|$STAMP|g" src/frontend/dist/index.html
+          sed -i "s|__BUILD_ID__|${GITHUB_SHA::12}|g" src/frontend/dist/sw.js
+          echo "Stamped: $STAMP (cache ${GITHUB_SHA::12})"
+
       - name: Top up canister (manual runs only)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.topup_cycles != '' }}
         run: dfx canister deposit-cycles "${{ inputs.topup_cycles }}" tulane_flag_football --network ic
