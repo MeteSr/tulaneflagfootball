@@ -783,7 +783,7 @@ const PLAYCFG={'Reverse Pass-Run Option':{ball:['#1e9e55']},'Reverse':{ball:['#1
  'Buck Sweep':{ball:['#f08a00']},'Fullback Dive':{ball:['#1e9e55']},'Buck Counter':{ball:['#7a3cc3']},
  'Jet Sweep':{ball:['#7a3cc3'],motion:{c:'#7a3cc3',until:'path'}},
  'Bunch Go':{ball:['#1e9e55'],motion:{c:'#1e9e55',until:'nearQB'}},
- 'Jet Wheel':{motion:{c:'#1e9e55',until:'path'}}};
+ 'Jet Wheel':{motion:{c:'#1e9e55',until:'nearQB'}}};
 function resetPlay(svg){svg.querySelectorAll('[data-mv]').forEach(n=>n.removeAttribute('transform'));svg.querySelectorAll('.ball').forEach(n=>n.remove());
  svg.querySelectorAll('path[data-route]').forEach(p=>{p.setAttribute('marker-end',p.dataset.route);p.removeAttribute('style')});
  svg.querySelectorAll('path[data-fake]').forEach(p=>p.removeAttribute('style'))}
@@ -812,7 +812,7 @@ function runSvg(svg){
  // motion: how much of the motion man's path runs before the snap
  let mPl=null,mLen=0;
  if(cfg.motion&&P[cfg.motion.c]&&P[cfg.motion.c].segs.length){mPl=P[cfg.motion.c];const s0=mPl.segs[0];
-  if(cfg.motion.until==='nearQB'){const dir=Math.sign(QB.x-mPl.x)||1;mLen=s0.L;for(let l=0;l<=s0.L;l+=2){const q=s0.p.getPointAtLength(l);if(dir*(QB.x-q.x)<QB.r*3.2){mLen=l;break}}}
+  if(cfg.motion.until==='nearQB'){const dir=Math.sign(QB.x-mPl.x)||1;mLen=s0.L;for(let l=0;l<=s0.L;l+=2){const q=s0.p.getPointAtLength(l);if(dir*(QB.x-q.x)<QB.r*4.6){mLen=l;break}}}
   else mLen=s0.L}
  const tot=pl=>pl.segs.reduce((a,s)=>a+s.L,0);
  let maxL=0;for(const pl of Object.values(P)){const L=tot(pl)-(pl===mPl?mLen:0);if(L>maxL)maxL=L}
