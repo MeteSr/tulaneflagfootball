@@ -745,7 +745,7 @@ function show(){const h=location.hash.slice(1);const p=pages.includes(h)?h:'offe
  for(const x of pages){document.getElementById('p-'+x).hidden=x!==p}
  document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.p===p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(p==='games')markGames();
- if(p==='offense'||p==='defense'){const s=cur(document.getElementById('p-'+p));if(s)run(s)}}
+ }
 window.addEventListener('hashchange',show);
 
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -858,7 +858,7 @@ for(const sec of document.querySelectorAll('#p-offense,#p-defense')){
  const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));t.scrollTo({left:slides[i].offsetLeft-t.offsetLeft,behavior:reduce?'auto':'smooth'})};
  function upd(){const i=Math.max(0,Math.min(slides.length-1,Math.round(t.scrollLeft/(t.clientWidth+20))));
   if(i===idx)return;idx=i;cnt.textContent=`${i+1} of ${slides.length}`;prev.disabled=i===0;next.disabled=i===slides.length-1;
-  db.forEach((b,j)=>b.setAttribute('aria-current',j===i));if(!sec.hidden)run(slides[i])}
+  db.forEach((b,j)=>b.setAttribute('aria-current',j===i))}
  let tm;t.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(upd,90)});
  prev.addEventListener('click',()=>go(idx-1));next.addEventListener('click',()=>go(idx+1));
  db.forEach((b,j)=>b.addEventListener('click',()=>go(j)));
@@ -897,7 +897,7 @@ function slShow(i){const n=S.slides.length;i=(i+n)%n;S.i=i;const s=S.slides[i];
  let h=s.querySelector('.dia svg').outerHTML.replace(/id="([^"]+)"/g,'id="$1_s"').replace(/url\(#([^)]+)\)/g,'url(#$1_s)');
  stage.innerHTML=h;const v=stage.querySelector('svg');v.setAttribute('preserveAspectRatio','xMidYMid meet');v.removeAttribute('style');
  [...pick.children].forEach((b,j)=>b.setAttribute('aria-current',j===i));
- animate(v)}
+ finalState(v)}
 async function openSL(set,i){S={slides:SETS[set],i:Math.max(0,i),go:GO[set],set};lastFocus=document.activeElement;buildPick();
  sl.hidden=false;document.body.style.overflow='hidden';gridShow(set);
  sl.querySelector('.g-x').focus();
@@ -917,7 +917,7 @@ document.addEventListener('keydown',e=>{if(sl.hidden)return;if(sl.classList.cont
 let tx=null,ty=null;
 stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
 stage.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
- if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))slShow(S.i+(dx<0?1:-1));else if(Math.abs(dx)<10&&Math.abs(dy)<10){const v=stage.querySelector('svg');v&&animate(v)}});
+ if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))slShow(S.i+(dx<0?1:-1));});
 document.addEventListener('visibilitychange',async()=>{if(!sl.hidden&&document.visibilityState==='visible'&&navigator.wakeLock){try{lock=await navigator.wakeLock.request('screen')}catch(e){}}});
 const offEl=document.getElementById('off');
 function offMsg(t){offEl.textContent=t;offEl.hidden=!t}
