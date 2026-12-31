@@ -463,9 +463,9 @@ button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
 <line x1="0" y1="312.8" x2="944" y2="312.8" stroke="#c9d0cc" stroke-width="3"/>
 <g transform="scale(2.4842 2.5225)">
 
-<path data-route="url(#jr_WB)" d="M280 150 C 240 152 210 152 190 152 C 168 152 152 164 142 180 C 132 196 110 202 84 200" fill="none" stroke="#7A3CC3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#jr_WB)"/>
+<path class="qbstep" d="M190 140 L204 148" fill="none" stroke="#14171a" stroke-opacity="0" stroke-width="1.8"/><path data-route="url(#jr_WB)" d="M280 150 L 200 154 L 84 160" fill="none" stroke="#7A3CC3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#jr_WB)"/>
 <path data-route="url(#jr_FB)" d="M190 186 L204 112" fill="none" stroke="#1E9E55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#jr_FB)"/>
-<path data-route="url(#jr_HB)" d="M98 152 C 108 172 126 182 150 182 C 226 182 318 170 344 122 L 350 44" fill="none" stroke="#F08A00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#jr_HB)"/>
+<path data-route="url(#jr_HB)" d="M98 154 L 192 162 L 336 160 L 348 44" fill="none" stroke="#F08A00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#jr_HB)"/>
 <path d="M190 114 L212 96" fill="none" stroke="#1D6FE0" stroke-width="1.8" stroke-linecap="round"/><line x1="207.6" y1="90.6" x2="216.4" y2="101.4" stroke="#1D6FE0" stroke-width="2.2" stroke-linecap="round"/>
 <path d="M250 116 L272 100" fill="none" stroke="#E0409A" stroke-width="1.8" stroke-linecap="round"/><line x1="267.9" y1="94.3" x2="276.1" y2="105.7" stroke="#E0409A" stroke-width="2.2" stroke-linecap="round"/>
 <path data-route="url(#jr_SE)" d="M42 116 L44 30" fill="none" stroke="#D62839" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#jr_SE)"/>
@@ -805,7 +805,7 @@ const PLAYCFG={'Reverse Pass-Run Option':{ball:['#1e9e55']},'Reverse':{ball:['#1
  'Bunch Go':{ball:['#1e9e55'],motion:{c:'#1e9e55',until:'nearQB'}},
  'Jet Wheel':{motion:{c:'#1e9e55',until:'nearQB'}},
  'Buck Sweep Pass':{ball:['#f08a00'],pass:{to:'#d62839'}},
- 'Buck Reverse':{ball:['#f08a00','#7a3cc3']},'Jet Reverse':{ball:['#7a3cc3','#f08a00'],wait:{'#f08a00':0.78}}};
+ 'Buck Reverse':{ball:['#f08a00','#7a3cc3']},'Jet Reverse':{ball:['#7a3cc3','#f08a00']}};
 function resetPlay(svg){svg.querySelectorAll('[data-mv]').forEach(n=>n.removeAttribute('transform'));svg.querySelectorAll('.ball').forEach(n=>n.remove());
  svg.querySelectorAll('path[data-route]').forEach(p=>{p.setAttribute('marker-end',p.dataset.route);p.removeAttribute('style')});
  svg.querySelectorAll('path[data-fake],.throw').forEach(p=>p.removeAttribute('style'))}
